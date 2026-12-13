@@ -50,7 +50,7 @@ Al terminar, la red debe:
 - Tener **WiFi 4 (2.4 GHz)** y **WiFi 5 (5 GHz)** con WPA2-PSK.
 - Estar protegida con **port-security** y **SSH**.
 
-> ⚠️ **Aviso importante sobre Packet Tracer:** PT 9.0.1 **no** tiene WiFi 6/7 ni antenas reales ni satélites. Lo máximo que permite es **802.11ac (WiFi 5)**. Por eso WiFi 6/7, las bandas de 6 GHz, las antenas (ganancia, EIRP) y los satélites GEO/LEO se explican en el **informe** y se **representan** en el `.pkt` con los dispositivos equivalentes (AP-AC para WiFi 5, Cloud-PT para el tramo satelital). Esto no es un error: es una limitación de la herramienta y está justificada en el documento.
+> ⚠️ **Aviso importante sobre Packet Tracer:** PT 9.0.1 **no** tiene WiFi 6/7 ni antenas reales ni satélites. Lo máximo que permite es **802.11ac (WiFi 5)**. Por eso WiFi 6/7, las bandas de 6 GHz, las antenas (ganancia, EIRP) y los satélites GEO/LEO se explican en el **informe** y se **representan** en el `.pkt` con los dispositivos equivalentes (AP-AC para WiFi 5 y un switch de tránsito para el tramo satelital). Esto no es un error: es una limitación de la herramienta y está justificada en el documento.
 
 ### Tiempo estimado
 
@@ -219,7 +219,7 @@ En la barra de herramientas hay un botón que muestra el área de trabajo como *
 | 13 | `R-B` | Routers | **2911** | Router de sucursal |
 | 14 | `SW-B` | Switches | **2960-24TT** | Switch de sucursal |
 | 15 | `PC-B1` | End Devices | **PC-PT** | Usuario de sucursal |
-| 16 | `SAT-GEO` | WAN Emulation | **Cloud-PT** | Tramo satelital (tránsito) |
+| 16 | `SAT-GEO` | Switches | **2960-24TT** | Tramo satelital (tránsito L2) |
 | 17 | `R-REM` | Routers | **2911** | Router del sitio remoto |
 | 18 | `LAP-REM` | End Devices | **Laptop-PT** | Usuario del sitio remoto |
 
@@ -296,7 +296,6 @@ PT permite poner notas de texto en el área de trabajo:
 | Switch ↔ switch | **Copper Cross-Over** (cruzado) | Mismo tipo de dispositivo |
 | Router ↔ router | **Copper Cross-Over** | Mismo tipo |
 | Router ↔ PC/laptop | **Copper Cross-Over** | Mismo tipo |
-| Router/switch ↔ Cloud | **Copper Straight-Through** | La nube se comporta como un host/switch |
 | Consola (opcional) | **Console** (celeste) | Para administrar sin red |
 
 > 💡 Si dudas, usa el icono del **rayo con la opción automática** (`Automatically Choose Connection Type`). PT elige el cable correcto. Luego igual verifica que el punto quedó **verde**.
@@ -310,7 +309,7 @@ PT permite poner notas de texto en el área de trabajo:
 | 3 | `SW-CORE` | `FastEthernet0/2` | `SW-A1` | `FastEthernet0/1` | **Copper Cross-Over** (cruzado) |
 | 4 | `SW-CORE` | `FastEthernet0/3` | `SW-A2` | `FastEthernet0/1` | **Copper Cross-Over** (cruzado) |
 | 5 | `SW-CORE` | `FastEthernet0/5` | `SRV-01` | `FastEthernet0` | **Copper Straight-Through** (directo) |
-| 6 | `SW-CORE` | `FastEthernet0/6` | `SAT-GEO` | primer puerto Ethernet | **Copper Straight-Through** (directo) |
+| 6 | `SW-CORE` | `FastEthernet0/6` | `SAT-GEO` | `FastEthernet0/1` | **Copper Cross-Over** (cruzado) |
 | 7 | `SW-A1` | `FastEthernet0/2` | `PC-ADM` | `FastEthernet0` | **Copper Straight-Through** (directo) |
 | 8 | `SW-A1` | `FastEthernet0/3` | `PRN-01` | `FastEthernet0` | **Copper Straight-Through** (directo) |
 | 9 | `SW-A1` | `FastEthernet0/4` | `AP-N1` | `Port 1` (Ethernet) | **Copper Straight-Through** (directo) |
@@ -318,7 +317,7 @@ PT permite poner notas de texto en el área de trabajo:
 | 11 | `R-CORE` | `GigabitEthernet0/2` | `R-B` | `GigabitEthernet0/0` | **Copper Cross-Over** (cruzado) |
 | 12 | `R-B` | `GigabitEthernet0/1` | `SW-B` | `FastEthernet0/1` | **Copper Straight-Through** (directo) |
 | 13 | `SW-B` | `FastEthernet0/2` | `PC-B1` | `FastEthernet0` | **Copper Straight-Through** (directo) |
-| 14 | `SAT-GEO` | segundo puerto Ethernet | `R-REM` | `GigabitEthernet0/0` | **Copper Straight-Through** (directo) |
+| 14 | `SAT-GEO` | `FastEthernet0/2` | `R-REM` | `GigabitEthernet0/0` | **Copper Straight-Through** (directo) |
 | 15 | `R-REM` | `GigabitEthernet0/1` | `LAP-REM` | `FastEthernet0` | **Copper Cross-Over** (cruzado) |
 
 > 💡 En la paleta de cables (`Connections`), **Copper Straight-Through** es el icono del cable negro recto y **Copper Cross-Over** el del cable negro con los hilos cruzados (naranja/verde). Si el icono no muestra el nombre al pasar el ratón, guíate por el orden: el primero de la lista es el directo y el segundo es el cruzado.
@@ -330,18 +329,21 @@ PT permite poner notas de texto en el área de trabajo:
 | W1 | `LAP-01` | `AP-N1` | 2.4 GHz — WiFi 4 | Inalámbrico (SSID `ANDES-CORP`) |
 | W2 | `PHONE-01` | `AP-AC1` | 5 GHz — WiFi 5 | Inalámbrico (SSID `ANDES-GUEST`) |
 
-### 2.3 El Cloud-PT necesita módulos (paso previo al cable 6 y 14)
+### 2.3 `SAT-GEO` es un switch de tránsito (no necesita módulos)
 
-El `Cloud-PT` viene **sin puertos**. Hay que agregarle dos módulos Ethernet:
+> ⚠️ **Si ya habías colocado un `Cloud-PT` como `SAT-GEO`, bórralo.** En Packet Tracer el `Cloud-PT` solo tiene **un** puerto Ethernet (`Ethernet6`); el resto son seriales (`Serial0`–`3`), módems (`Modem4`–`5`) y coaxial (`Coaxial7`). Con un solo puerto no se pueden unir los dos enlaces del tramo satelital, así que ese diseño no funciona.
 
-1. 🖱️ clic en `SAT-GEO`.
-2. Pestaña **Physical**.
-3. Verás una nube con **10 ranuras** vacías y, a la izquierda, la lista de módulos.
-4. 🖱️ arrastra **`PT-CLOUD-NM-1CFE`** a la primera ranura libre. Repite con otra **`PT-CLOUD-NM-1CFE`** en la segunda ranura.
-5. Cierra la ventana. Ahora el cloud tiene dos puertos Ethernet (en el diálogo de cableado aparecen como `FastEthernet…`).
-6. Conecta los cables 6 y 14.
+El tramo satelital se representa con un **switch 2960-24TT** llamado `SAT-GEO`. Actúa como un segmento de capa 2 transparente entre `SW-CORE` y `R-REM`, que es exactamente lo que se necesita para que el enlace funcione:
 
-> 💡 El Cloud no tiene botón de encendido: los módulos se agregan en caliente. Si un puerto no aparece, cierra y vuelve a abrir la ventana del equipo.
+1. 🖱️ Borra el `Cloud-PT` (selecciónalo y presiona `Supr`).
+2. 🖱️ Categoría **Switches** → modelo **2960-24TT** → clic en el área de trabajo.
+3. Renómbralo `SAT-GEO` (Config → Display Name).
+4. No hay que agregar módulos ni encenderlo: los 2960 traen sus 24 puertos FastEthernet listos.
+5. Conecta los cables 6 y 14 según la tabla: `SW-CORE Fa0/6` → `SAT-GEO Fa0/1`, y `SAT-GEO Fa0/2` → `R-REM Gi0/0`.
+
+> 💡 No hace falta configurarlo: los puertos `Fa0/1` y `Fa0/2` quedan en la VLAN 1 por defecto y pasan las tramas **sin etiqueta**, que es justo lo que espera `R-REM Gi0/0` (un puerto ruteado). Si quieres dejarlo documentado, en la Fase 3 hay un bloque opcional para ponerle `hostname` y la VLAN 99.
+
+> 💡 ¿Y si el profesor exige una "nube"? La nube de PT solo sirve para emular WAN serial/Frame Relay o para un único enlace Ethernet. Como el caso pide **dos** enlaces (central → satélite → remoto), el switch de tránsito es la representación válida, y en el informe se explica que PT no tiene dispositivos satelitales.
 
 ### 2.4 Cómo hacer un cable (paso a paso)
 
@@ -583,7 +585,41 @@ write memory
 
 > 💡 El `SW-B` tiene una SVI en VLAN 10 (`10.20.10.2`) para poder administrarlo. El gateway de esa VLAN es `R-B` (`10.20.10.1`).
 
-### 3.6 Verificar los switches
+### 3.6 SAT-GEO (2960-24TT) — opcional
+
+El switch de tránsito funciona **sin configurar**: los puertos `Fa0/1` y `Fa0/2` están activos y en la VLAN 1, y pasan las tramas sin etiqueta. Si quieres dejarlo documentado y coherente con la VLAN 99 del diseño, este bloque es suficiente:
+
+```text
+enable
+configure terminal
+hostname SAT-GEO
+enable secret AndesEnable2026
+service password-encryption
+no ip domain-lookup
+!
+vlan 99
+ name TRANSIT-SAT
+exit
+!
+interface FastEthernet0/1
+ description HACIA-SW-CORE
+ switchport mode access
+ switchport access vlan 99
+exit
+!
+interface FastEthernet0/2
+ description HACIA-R-REM
+ switchport mode access
+ switchport access vlan 99
+exit
+!
+end
+write memory
+```
+
+> ⚠️ Este switch **no lleva IP de gestión** (la red `10.255.1.0/30` solo tiene dos direcciones y ya las usan `R-CORE` y `R-REM`). Se administra por consola; no lo necesitas para las pruebas.
+
+### 3.7 Verificar los switches
 
 En cada switch, en modo `enable`:
 
@@ -1304,7 +1340,7 @@ Escribe la clave `AndesAdmin2026`. Debes entrar al prompt `R-CORE>`.
 - Espera 30 segundos: PT a veces tarda en "negociar".
 - Verifica que el puerto exista (ej. `Gi0/2` en el 2911).
 - En la CLI del switch/router: `show interfaces status` y busca el puerto en `notconnect`.
-- Si el otro extremo es un Cloud, confirma que le agregaste los módulos Ethernet.
+- Si el otro extremo es `SAT-GEO`, recuerda que es un **switch 2960**: no lleva módulos, pero sí debe estar encendido (el 2960 arranca solo, tarda ~30 s) y el cable debe ser **cruzado** del lado `SW-CORE` (switch ↔ switch) y **directo** del lado `R-REM` (switch ↔ router).
 
 ### A.3 El troncal no se forma
 
@@ -1490,8 +1526,8 @@ Si aun así quieres intentarlo:
 
 | Tipo de cable (PT) | Cantidad | Detalle |
 |---|---|---|
-| **Copper Straight-Through** (directo) | 11 | ISP–R-CORE, R-CORE–SW-CORE, SW-CORE–SRV-01, SW-CORE–SAT-GEO, SW-A1–PC-ADM, SW-A1–PRN-01, SW-A1–AP-N1, SW-A2–AP-AC1, R-B–SW-B, SW-B–PC-B1, SAT-GEO–R-REM |
-| **Copper Cross-Over** (cruzado) | 4 | SW-CORE–SW-A1, SW-CORE–SW-A2, R-CORE–R-B, R-REM–LAP-REM |
+| **Copper Straight-Through** (directo) | 10 | ISP–R-CORE, R-CORE–SW-CORE, SW-CORE–SRV-01, SW-A1–PC-ADM, SW-A1–PRN-01, SW-A1–AP-N1, SW-A2–AP-AC1, R-B–SW-B, SW-B–PC-B1, SAT-GEO–R-REM |
+| **Copper Cross-Over** (cruzado) | 5 | SW-CORE–SW-A1, SW-CORE–SW-A2, SW-CORE–SAT-GEO, R-CORE–R-B, R-REM–LAP-REM |
 | **Inalámbrico** (sin cable) | 2 | LAP-01–AP-N1, PHONE-01–AP-AC1 |
 
 ---

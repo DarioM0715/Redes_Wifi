@@ -1,0 +1,615 @@
+% =====================================================================
+%  AndesNet - Presentacion final de Redes
+%  Compilar con: pdflatex presentacion.tex  (2 pasadas)
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,shapes.symbols,arrows.meta,calc}
+
+\usetheme{metropolis}
+\metroset{progressbar=frametitle, block=fill, sectionpage=none}
+
+\definecolor{andes}{HTML}{00695C}
+\definecolor{andesclaro}{HTML}{E0F2F1}
+\definecolor{andesmedio}{HTML}{4DB6AC}
+\definecolor{ambar}{HTML}{EF6C00}
+\definecolor{grisclaro}{HTML}{F5F5F5}
+
+\setbeamercolor{palette primary}{bg=andes, fg=white}
+\setbeamercolor{frametitle}{bg=andes, fg=white}
+\setbeamercolor{progress bar}{fg=ambar, bg=andesmedio!45}
+\setbeamercolor{alerted text}{fg=ambar}
+\setbeamercolor{block title}{bg=andes!12, fg=andes!85!black}
+\setbeamercolor{block body}{bg=andesclaro!55}
+\setbeamercolor{title separator}{fg=ambar}
+\setbeamercolor{structure}{fg=andes}
+
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\ok}{\textcolor{andes}{\textbf{\checkmark}}}
+\newcommand{\no}{\textcolor{ambar}{\textbf{$\times$}}}
+
+\title[AndesNet]{AndesNet: red corporativa inalámbrica}
+\subtitle{WiFi 4 a WiFi 7, microondas y satélites GEO/LEO}
+\author{Equipo de Redes}
+\institute{Redes de Computadoras $\cdot$ Cisco Packet Tracer 9.0.1}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Hoja de ruta}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{El caso}
+        \begin{itemize}
+          \item Empresa de servicios en 3 ciudades
+          \item Sede central, sucursal y sitio remoto
+          \item 18 dispositivos en Packet Tracer
+        \end{itemize}
+      \end{block}
+      \begin{block}{Partes 1 y 2}
+        \begin{itemize}
+          \item Medios inalámbricos, WiFi 4--7, bandas y antenas
+          \item Microondas y satélites GEO/LEO
+          \item Topología, cableado y presupuesto
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Partes 3 y 4}
+        \begin{itemize}
+          \item Direccionamiento, VLAN y enrutamiento
+          \item Seguridad: ACL, port-security, SSH, WPA2
+        \end{itemize}
+      \end{block}
+      \begin{block}{Parte 5 y cierre}
+        \begin{itemize}
+          \item DHCP, DNS y HTTP/HTTPS
+          \item Pruebas de aceptación
+          \item Conclusiones y recomendaciones
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{El caso: tres sedes, tres tecnologías de transporte}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+      \textbf{Sede central (Quito)}
+      \begin{itemize}
+        \item 5 VLAN: gestión, corporativa, invitados, servidores y tránsito
+        \item WiFi 4 para el personal y WiFi 5 para visitantes
+        \item Servidor único con DHCP, DNS, HTTP/HTTPS y TFTP
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Sucursal (Guayaquil)}
+      \begin{itemize}
+        \item Enlace PtP de microondas a 11 GHz y 12 km
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Sitio remoto (Amazonía)}
+      \begin{itemize}
+        \item Enlace satelital GEO con alternativa LEO
+      \end{itemize}
+    \column{0.40\textwidth}
+      \begin{block}{Requerimientos clave}
+        \begin{itemize}
+          \item Enrutamiento entre sedes con OSPF
+          \item Salida a Internet con NAT/PAT
+          \item Invitados aislados de la red interna
+          \item IP automática, DNS y web interna
+          \item WPA2-PSK, port-security y SSH
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Topología implementada}
+  \centering
+  \begin{tikzpicture}[
+    eq/.style={draw=andes!70, fill=andesclaro, rounded corners=2pt, minimum width=1.35cm, minimum height=0.5cm, font=\scriptsize\bfseries, inner sep=2pt},
+    rt/.style={eq, fill=andes!22},
+    sw/.style={eq, fill=ambar!22},
+    srv/.style={eq, fill=violet!14},
+    pc/.style={eq, fill=gray!14},
+    ap/.style={eq, fill=cyan!14},
+    ln/.style={draw=andes!85, thick},
+    rd/.style={draw=ambar!90, thick, densely dotted},
+    st/.style={draw=violet!80, thick, dash dot},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt}
+  ]
+    \node[eq] (isp) at (0,3.4) {ISP};
+    \node[rt] (rc) at (2.6,3.4) {R-CORE};
+    \node[sw] (sc) at (2.6,1.9) {SW-CORE};
+    \node[srv] (srv) at (2.6,0.4) {SRV-01};
+    \node[sw] (a1) at (0.2,0.9) {SW-A1};
+    \node[sw] (a2) at (5.0,0.9) {SW-A2};
+    \node[ap] (n1) at (0.2,-0.3) {AP-N1};
+    \node[ap] (ac1) at (5.0,-0.3) {AP-AC1};
+    \node[pc] (adm) at (-1.6,0.0) {PC-ADM};
+    \node[pc] (prn) at (-1.6,-1.0) {PRN-01};
+    \node[pc] (lap) at (0.9,-1.0) {LAP-01};
+    \node[pc] (ph) at (5.9,-1.0) {PHONE-01};
+    \node[rt] (rb) at (7.2,3.4) {R-B};
+    \node[sw] (sb) at (7.2,1.9) {SW-B};
+    \node[pc] (b1) at (7.2,0.4) {PC-B1};
+    \node[sw] (sat) at (4.9,2.6) {SAT-GEO};
+    \node[rt] (rr) at (9.4,2.6) {R-REM};
+    \node[pc] (lr) at (9.4,1.1) {LAP-REM};
+
+    \draw[ln] (isp) -- node[lbl,above] {200.1.1.0/30} (rc);
+    \draw[ln] (rc) -- (sc);
+    \draw[ln] (sc) -- (srv);
+    \draw[ln] (sc) -- (a1);
+    \draw[ln] (sc) -- (a2);
+    \draw[ln] (a1) -- (n1);  \draw[ln] (a2) -- (ac1);
+    \draw[ln] (a1) -- (adm); \draw[ln] (a1) -- (prn); \draw[ln] (a1) -- (lap);
+    \draw[ln] (a2) -- (ph);
+    \draw[rd] (rc) -- node[lbl,above] {11 GHz} (rb);
+    \draw[ln] (rb) -- (sb); \draw[ln] (sb) -- (b1);
+    \draw[ln] (sc) -- (sat);
+    \draw[st] (sat) -- node[lbl,above] {10.255.1.0/30} (rr);
+    \draw[ln] (rr) -- (lr);
+  \end{tikzpicture}
+
+  \vspace{0.15cm}
+  {\scriptsize Central: 5 VLAN y \textbf{router-on-a-stick} \quad | \quad Sucursal: microondas PtP \quad | \quad Remoto: satélite GEO}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Packet Tracer 9.0.1: qué se puede y qué no}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Sí lo modela}
+        \begin{itemize}
+          \item VLAN, troncales 802.1Q y router-on-a-stick
+          \item WiFi 4 y WiFi 5 con WPA2-PSK/AES
+          \item OSPF, NAT/PAT, ACL y DHCP relay
+          \item Servidor HTTP, DNS y TFTP
+          \item Enlaces PtP como tramos Ethernet
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{No lo modela}
+        \begin{itemize}
+          \item WiFi 6/7 ni banda de 6 GHz
+          \item Antenas con ganancia, patrón o downtilt
+          \item Radios de microondas y satélites
+          \item WPA3-Enterprise ni 802.1X con RADIUS
+          \item Redirección HTTP$\to$HTTPS en el servidor
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vspace{0.25cm}
+  \begin{alertblock}{Decisión de diseño}
+    Lo que PT no modela se \textbf{calcula en el informe} y se \textbf{representa} con el
+    dispositivo equivalente. El tramo satelital usa un switch 2960 (\texttt{SAT-GEO}) como
+    tránsito L2, porque la nube \texttt{Cloud-PT} solo expone un puerto Ethernet.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{WiFi 4 a WiFi 7: evolución del estándar}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    \textbf{Gen.} & \textbf{Estándar} & \textbf{Año} & \textbf{Bandas} & \textbf{Ancho de canal} & \textbf{Tasa máx.} \\
+    \midrule
+    WiFi 4 & 802.11n  & 2009 & 2.4 / 5 GHz       & 20 / 40 MHz            & 600 Mbps \\
+    WiFi 5 & 802.11ac & 2013 & 5 GHz             & 20 / 40 / 80 / 160 MHz & 6.9 Gbps \\
+    WiFi 6 & 802.11ax & 2019 & 2.4 / 5 / 6 GHz   & 20 / 40 / 80 / 160 MHz & 9.6 Gbps \\
+    WiFi 7 & 802.11be & 2024 & 2.4 / 5 / 6 GHz   & hasta 320 MHz          & 46 Gbps \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.45cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{block}{Qué aporta cada salto}
+        \begin{itemize}
+          \item \textbf{WiFi 4:} MIMO y 40 MHz; convive en 2.4 GHz
+          \item \textbf{WiFi 5:} 256-QAM, MU-MIMO y 80/160 MHz
+          \item \textbf{WiFi 6:} OFDMA, 1024-QAM y 6 GHz (6E)
+          \item \textbf{WiFi 7:} 4096-QAM, MLO y 320 MHz
+        \end{itemize}
+      \end{block}
+    \column{0.44\textwidth}
+      \begin{block}{En este proyecto}
+        \begin{itemize}
+          \item \texttt{AP-N1}: WiFi 4 en 2.4 GHz
+          \item \texttt{AP-AC1}: WiFi 5 en 5 GHz
+          \item WiFi 6/7 se documenta como migración
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Bandas, canales y potencia radiada}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+      \begin{block}{Las tres bandas}
+        \begin{itemize}
+          \item \textbf{2.4 GHz:} 13 canales de 20 MHz; solo \textbf{1, 6 y 11} no se solapan. Más alcance, más interferencia.
+          \item \textbf{5 GHz:} UNII-1 a UNII-3; $\approx$25 canales de 20 MHz. Más ancho de banda y menos interferencia.
+          \item \textbf{6 GHz:} 59 canales de 20 MHz, exclusiva de WiFi 6E/7; requiere AP y clientes nuevos.
+        \end{itemize}
+      \end{block}
+    \column{0.41\textwidth}
+      \begin{block}{EIRP}
+        \[
+          \mathrm{EIRP} = P_{tx} + G_{ant} - L_{cable}
+        \]
+        Ejemplo con 18 dBm, 5 dBi y 1.5 dB:
+        \[
+          \mathrm{EIRP} = 18 + 5 - 1.5 = 21.5\ \mathrm{dBm}
+        \]
+        En interiores conviene no superar $\approx$20 dBm de EIRP en 2.4 GHz.
+      \end{block}
+  \end{columns}
+  \vspace{0.2cm}
+  {\small Regla práctica: a mayor frecuencia, \textbf{más ancho de banda} pero \textbf{menor alcance} y más atenuación por paredes y lluvia.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Antenas y site survey}
+  \centering
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Tipo} & \textbf{Ganancia} & \textbf{Patrón} & \textbf{Uso típico} \\
+    \midrule
+    Dipolo          & 2.15 dBi  & Omnidireccional         & AP de escritorio \\
+    Omnidireccional & 5--7 dBi  & 360$^{\circ}$           & Pasillos y áreas abiertas \\
+    Panel           & 10--17 dBi& Sectorial 60--90$^{\circ}$ & Salas de reuniones \\
+    Sectorial       & 15--18 dBi& 120$^{\circ}$           & Cobertura exterior \\
+    Yagi            & 10--15 dBi& Directiva               & Enlaces cortos PtP \\
+    Parabólica      & 23--40 dBi& Muy directiva           & Microondas PtP \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+      \begin{block}{Antes de instalar}
+        \begin{itemize}
+          \item Mapa de planta y materiales
+          \item Medir RSSI y SNR en cada zona
+        \end{itemize}
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{Canales}
+        \begin{itemize}
+          \item 2.4 GHz: 1, 6 y 11
+          \item 5 GHz: 36, 48, 149, 157
+        \end{itemize}
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{Potencia}
+        \begin{itemize}
+          \item Ajustar potencia, no solo ganancia
+          \item Evitar celdas demasiado solapadas
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Diseño WiFi del laboratorio}
+  \centering
+  \small
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    \textbf{AP} & \textbf{SSID} & \textbf{Estándar} & \textbf{Banda} & \textbf{Canal} & \textbf{Seguridad} \\
+    \midrule
+    \texttt{AP-N1}  & \texttt{ANDES-CORP}  & 802.11n  & 2.4 GHz & 6  & WPA2-PSK/AES \\
+    \texttt{AP-AC1} & \texttt{ANDES-GUEST} & 802.11ac & 5 GHz   & 36 & WPA2-PSK/AES \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Clientes}
+        \begin{itemize}
+          \item \texttt{LAP-01}: portátil con tarjeta \texttt{WPC300N} (2.4 GHz)
+          \item \texttt{PHONE-01}: smartphone de invitado (5 GHz)
+          \item DHCP entrega 10.10.20.x y 10.10.30.x
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Buenas prácticas}
+        \begin{itemize}
+          \item SSID de invitados separado y aislado por ACL
+          \item Claves distintas y rotación periódica
+          \item WPA3-Enterprise al migrar a hardware real
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Radioenlace de microondas: 11 GHz, 12 km}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.44\textwidth}
+      \begin{block}{Parámetros del enlace}
+        \begin{tabular}{@{}lr@{}}
+          Frecuencia & 11 GHz \\
+          Distancia & 12 km \\
+          Potencia TX & 20 dBm \\
+          Ganancia TX / RX & 32 dBi \\
+          Pérdidas en guías & 1.5 dB \\
+          Umbral RX (100 Mbps) & $-78$ dBm \\
+        \end{tabular}
+      \end{block}
+    \column{0.52\textwidth}
+      \begin{block}{Presupuesto}
+        \[
+          L_{fs} = 92.45 + 20\log f_{\mathrm{GHz}} + 20\log d_{\mathrm{km}}
+        \]
+        \[
+          L_{fs} = 92.45 + 20.83 + 21.58 = 134.86\ \mathrm{dB}
+        \]
+        \[
+          P_{rx} = 20 + 32 + 32 - 1.5 - 134.86 = -55.86\ \mathrm{dBm}
+        \]
+      \end{block}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{alertblock}{Margen de 22.1 dB sobre el umbral}
+    Suficiente para lluvia y desvanecimiento, pero se recomienda \textbf{visibilidad directa},
+    torre despejada de la primera zona de Fresnel y respaldo ante caída.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Satélites GEO y LEO}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Característica} & \textbf{GEO} & \textbf{LEO} \\
+    \midrule
+    Altitud & 35\,786 km & 500--1200 km \\
+    Periodo orbital & 24 h & 90--120 min \\
+    Latencia RTT & 480--600 ms & 20--60 ms \\
+    Cobertura & $\approx$ 1/3 del planeta & Huella pequeña (constelación) \\
+    Terminal & VSAT 1.2--2.4 m & VSAT pequeña o antena plana \\
+    Handover & No aplica & Cada 5--10 min \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Decisión}
+        Enlace GEO en banda Ku: VSAT de 1.8 m, 10 Mbps de bajada y 2 Mbps de subida.
+        Prioridad para datos y correo.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Migración}
+        LEO cuando esté disponible: menor latencia y mejor desempeño para voz y
+        videoconferencia; mayor costo de terminal y operación.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Direccionamiento y VLAN}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{VLAN} & \textbf{Nombre} & \textbf{Subred} & \textbf{Propósito} \\
+    \midrule
+    10 & MGMT         & 10.10.10.0/24  & Administración y \texttt{PC-ADM} \\
+    20 & CORP         & 10.10.20.0/24  & Personal y AP corporativo \\
+    30 & GUEST        & 10.10.30.0/24  & Invitados y AP de visitantes \\
+    40 & SERVERS      & 10.10.40.0/24  & Servidores \\
+    50 & USERS-B      & 10.20.50.0/24  & Usuarios de la sucursal \\
+    99 & TRANSIT-SAT  & 10.255.1.0/30  & Tránsito satelital \\
+    -- & WAN ISP      & 200.1.1.0/30   & Salida a Internet \\
+    -- & MICROONDAS   & 10.255.0.0/30  & Enlace central--sucursal \\
+    -- & REMOTO       & 10.30.60.0/24  & Sitio remoto (DHCP relay) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.25cm}
+  {\small Bloque privado \texttt{10.0.0.0/8} (RFC 1918) segmentado; troncales 802.1Q con VLAN nativa por defecto y etiquetas de 4 bytes.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Enrutamiento y salida a Internet}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{OSPF área 0}
+        \begin{itemize}
+          \item \texttt{R-CORE}, \texttt{R-B} y \texttt{R-REM} anuncian sus redes
+          \item \texttt{default-information originate} propaga la ruta por defecto
+          \item Rutas de las tres sedes visibles con \texttt{show ip route}
+        \end{itemize}
+      \end{block}
+      \begin{block}{Router-on-a-stick}
+        Subinterfaces \texttt{Gi0/1.10}, \texttt{.20}, \texttt{.30}, \texttt{.40} y \texttt{.99}
+        con 802.1Q, una por VLAN.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{NAT/PAT en R-CORE}
+        \begin{itemize}
+          \item Ruta estática \texttt{0.0.0.0/0} hacia 200.1.1.1
+          \item ACL 1 permite 10.10/16, 10.20/16 y 10.30/16
+          \item \texttt{ip nat inside source list 1 interface Gi0/0 overload}
+          \item Verificación: \texttt{ping 8.8.8.8} desde un PC
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{ISP simulado}
+        Router 2911 con \texttt{Loopback0} en 8.8.8.8 para probar NAT sin depender de Internet real.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Seguridad de la red}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{block}{Controles en switches y router}
+        \begin{itemize}
+          \item \textbf{ACL GUEST-IN:} bloquea 10.10/16 y 10.20/16; solo permite Internet y DHCP/DNS
+          \item \textbf{ACL CORP-IN:} restringe accesos innecesarios
+          \item \textbf{ACL OUTSIDE-IN:} filtra el tráfico entrante desde el ISP
+          \item \textbf{Port-security:} máximo 1 MAC sticky, violación \texttt{shutdown}
+          \item \textbf{SSH v2:} usuarios \texttt{admin}, sin Telnet
+        \end{itemize}
+      \end{block}
+    \column{0.44\textwidth}
+      \begin{block}{Inalámbrico}
+        \begin{itemize}
+          \item WPA2-PSK con AES (CCMP)
+          \item SSID de invitados separado
+          \item Claves de laboratorio: \texttt{AndesNet2026} e \texttt{Invitados2026}
+          \item WPA3-Enterprise como recomendación
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Servicios de red en SRV-01}
+  \centering
+  \begin{tikzpicture}[scale=0.92, transform shape,
+    caja/.style={draw=andes!70, fill=andesclaro, rounded corners=2pt, minimum width=2.4cm, minimum height=0.6cm, font=\scriptsize\bfseries, align=center},
+    fle/.style={-{Stealth[length=2mm]}, thick, andes}
+  ]
+    \node[caja] (srv) at (0,0) {SRV-01\\10.10.40.10};
+    \node[caja, fill=violet!14] (dhcp) at (-3.3,1.25) {DHCP\\4 pools};
+    \node[caja, fill=violet!14] (dns) at (0,1.75) {DNS\\andesnet.local};
+    \node[caja, fill=violet!14] (web) at (3.3,1.25) {HTTP/HTTPS\\portal interno};
+    \node[caja, fill=violet!14] (tftp) at (0,-1.2) {TFTP\\respaldos};
+    \draw[fle] (dhcp) -- (srv);
+    \draw[fle] (srv) -- (dns);
+    \draw[fle] (web) -- (srv);
+    \draw[fle] (srv) -- (tftp);
+  \end{tikzpicture}
+
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{DHCP con relay}
+        \begin{itemize}
+          \item Pools \texttt{VLAN20-CORP}, \texttt{VLAN30-GUEST}, \texttt{SUCURSAL-USERS} y \texttt{REMOTO-USERS}
+          \item \texttt{ip helper-address 10.10.40.10} en cada subinterfaz
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Resolución y web}
+        \begin{itemize}
+          \item Registro A: \texttt{www.andesnet.local} $\to$ 10.10.40.10
+          \item HTTP/HTTPS y TFTP habilitados en el servidor
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Pruebas de aceptación: 26 de 26}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.44\textwidth}
+      \begin{block}{Distribución}
+        \begin{itemize}
+          \item 10 de conectividad (ping, traceroute, NAT)
+          \item 8 de servicios (DHCP, DNS, web, TFTP)
+          \item 8 de seguridad (ACL, port-security, SSH)
+        \end{itemize}
+      \end{block}
+      \begin{block}{Evidencia}
+        \begin{itemize}
+          \item Tablas de vecinos OSPF y rutas
+          \item \texttt{show ip nat translations}
+          \item Capturas de DHCP y \texttt{nslookup}
+        \end{itemize}
+      \end{block}
+    \column{0.52\textwidth}
+      \begin{block}{Hallazgo corregido}
+        Al inicio, \texttt{LAP-REM} recibía una IP con gateway incorrecto. La causa era un
+        \texttt{ip helper-address} mal ubicado y un pool sin gateway. Se corrigió y la prueba
+        S04 pasó a satisfactoria.
+      \end{block}
+      \begin{block}{Lección}
+        Probar \textbf{por capas} (enlace, IP, transporte, aplicación) ahorra tiempo: el
+        síntoma (sin DHCP) no siempre está en la capa donde se manifiesta.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Presupuesto referencial}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Rubro} & \textbf{Subtotal (USD)} & \textbf{Observación} \\
+    \midrule
+    Routers 2911 (3)            & 750.00  & Central, sucursal y remoto \\
+    Switches (3560 + 4$\times$2960) & 500.00 & Incluye \texttt{SAT-GEO} \\
+    Access points (2)           & 300.00  & WiFi 4 y WiFi 5 \\
+    Servidor y equipos de usuario & 4\,750.00 & Servidor, PCs, laptops, impresora \\
+    Radio 11 GHz + antenas      & 4\,000.00 & IDU, parabólicas e instalación \\
+    Terminal VSAT + torre       & 5\,000.00 & Enlace satelital y alineación \\
+    Cableado, rack y UPS        & 2\,380.00 & Cat 6, fibra, canaleta, respaldo \\
+    Mano de obra y certificación & 1\,800.00 & Certificación de puntos \\
+    \midrule
+    \textbf{Subtotal}           & \textbf{19\,480.00} & \\
+    IVA 15\,\%                  & 2\,922.00 & \\
+    Contingencia 5\,\%          & 974.00  & \\
+    \textbf{Total}              & \textbf{23\,376.00} & \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.15cm}
+  {\scriptsize Alternativa: arrendar el enlace satelital por servicio reduce la inversión inicial.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}[t]{Conclusiones y recomendaciones}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Resultados}
+        \begin{itemize}
+          \item La red cumple los 26 criterios de aceptación
+          \item VLAN + OSPF + NAT dan segmentación y salida a Internet
+          \item WiFi 4/5 con WPA2 bastan para el laboratorio
+          \item El enlace de 11 GHz conserva 22.1 dB de margen
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Recomendaciones}
+        \begin{itemize}
+          \item Migrar a WiFi 6/7 con WPA3-Enterprise y RADIUS
+          \item Evaluar LEO para el sitio remoto (menor latencia)
+          \item Agregar redundancia al enlace de microondas
+          \item DHCP snooping, SNMP y cotizaciones reales
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vspace{0.1cm}
+  {\small\centering El valor del ejercicio está en \textbf{decidir con criterio} y en
+  \textbf{medir} lo que el simulador no puede representar. \textbf{¡Gracias!}\par}
+\end{frame}
+
+\end{document}
