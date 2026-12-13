@@ -1,0 +1,1995 @@
+﻿% =====================================================================
+%  AndesNet â€” Informe final de Redes
+%  Compilar con: pdflatex informe.tex  (3 pasadas)
+% =====================================================================
+\documentclass[11pt,letterpaper,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,shapes.symbols,arrows.meta,calc,fit,backgrounds}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{amsmath}
+
+% ---------------------------------------------------------------------
+% Colores institucionales
+% ---------------------------------------------------------------------
+\definecolor{andes}{HTML}{00695C}
+\definecolor{andesclaro}{HTML}{E0F2F1}
+\definecolor{andesmedio}{HTML}{4DB6AC}
+\definecolor{ambar}{HTML}{EF6C00}
+\definecolor{grisclaro}{HTML}{F5F5F5}
+
+% ---------------------------------------------------------------------
+% HipervÃ­nculos
+% ---------------------------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=andes,
+  citecolor=andes,
+  urlcolor=andes,
+  pdftitle={AndesNet: diseno de red corporativa con medios inalambricos},
+  pdfauthor={Equipo de Redes},
+  pdfsubject={Trabajo final de Redes de Computadoras}
+}
+
+% ---------------------------------------------------------------------
+% Encabezados y pies
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{andes}\textbf{AndesNet}}
+\fancyhead[R]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------------------------------------------------------------------
+% TÃ­tulos
+% ---------------------------------------------------------------------
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.4ex \@plus -1ex \@minus -.2ex}%
+  {2.2ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\color{andes}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.0ex\@plus -1ex \@minus -.2ex}%
+  {1.4ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{andes!85!black}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-2.8ex\@plus -1ex \@minus -.2ex}%
+  {1.2ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{andes!70!black}}}
+\makeatother
+
+% ---------------------------------------------------------------------
+% Listados de configuraciÃ³n
+% ---------------------------------------------------------------------
+\lstdefinestyle{ios}{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{grisclaro},
+  frame=single,
+  rulecolor=\color{andesmedio},
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morecomment=[l]{!},
+  commentstyle=\color{andes}\itshape,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  xleftmargin=16pt,
+  framexleftmargin=16pt,
+  extendedchars=true,
+  inputencoding=utf8,
+  tabsize=2,
+  aboveskip=8pt,
+  belowskip=8pt,
+  captionpos=b
+}
+
+\lstdefinestyle{shell}{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{black!4},
+  frame=none,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  inputencoding=utf8,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\captionsetup{font=small,labelfont={bf,color=andes},labelsep=period}
+\captionsetup[table]{skip=4pt}
+
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\lstlistingname}{Listado}%
+}
+
+\setlength{\emergencystretch}{3em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.0}
+\renewcommand{\arraystretch}{1.15}
+
+% Entorno auxiliar para tablas pequenas
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+% PORTADA
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{0.4cm}
+
+\begin{tikzpicture}
+  \fill[andes] (0,0) rectangle (15.2,0.35);
+  \fill[ambar] (0,-0.15) rectangle (15.2,0);
+\end{tikzpicture}
+
+\vspace{1.2cm}
+
+{\color{andes}\rule{\textwidth}{0.4pt}}\\[0.5cm]
+{\Huge\bfseries\color{andes} AndesNet}\\[0.3cm]
+{\LARGE\bfseries Diseno de una red corporativa con\\[0.15cm]
+medios inalambricos, microondas y satelites}\\[0.4cm]
+{\color{andes}\rule{\textwidth}{0.4pt}}
+
+\vspace{1.4cm}
+
+{\large\bfseries Trabajo final de Redes de Computadoras}\\[0.3cm]
+{\large Caso de estudio: medios inalambricos, WiFi 4 a WiFi 7,\\
+bandas y antenas, radioenlaces de microondas y satelites GEO/LEO}
+
+\vspace{1.8cm}
+
+\begin{tabular}{rl}
+\textbf{Asignatura:} & Redes de Computadoras \\[3pt]
+\textbf{Docente:} & \rule{6cm}{0.3pt} \\[3pt]
+\textbf{Equipo:} & \rule{6cm}{0.3pt} \\[3pt]
+\textbf{Integrantes:} & \rule{6cm}{0.3pt} \\[3pt]
+ & \rule{6cm}{0.3pt} \\[3pt]
+ & \rule{6cm}{0.3pt} \\[3pt]
+\textbf{Periodo:} & 2026 \\[3pt]
+\end{tabular}
+
+\vfill
+
+{\small Documento elaborado con \LaTeX{}. La red descrita se implementa en Cisco Packet Tracer 9.0.1.}\\[0.3cm]
+{\small Diciembre de 2026}
+
+\vspace{0.5cm}
+\begin{tikzpicture}
+  \fill[andes] (0,0) rectangle (15.2,0.18);
+\end{tikzpicture}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+% RESUMEN
+% ---------------------------------------------------------------------
+\pagenumbering{roman}
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Este informe presenta el diseno integral de \textbf{AndesNet}, la red de datos de una
+empresa mediana con sede central en Quito, una sucursal en Guayaquil conectada mediante
+un radioenlace de microondas y un sitio remoto en la Amazonia atendido por un enlace
+satelital. El trabajo integra las cinco partes de la asignatura: (1) topologia, cableado
+estructurado, materiales y presupuesto; (2) direccionamiento, VLAN, enrutamiento y listas
+de control de acceso; (3) amenazas, controles y politica de acceso; (4) analisis de
+riesgos y plan de recuperacion; y (5) servicios DHCP, DNS y HTTP/HTTPS.
+
+La solucion se apoya en un diseno jerarquico de tres niveles, cinco VLAN en la sede
+central, enrutamiento dinamico OSPF en area unica, traduccion de direcciones NAT/PAT y
+segmentacion del trafico invitado mediante ACL extendidas. La red inalambrica cubre dos
+generaciones: \textbf{WiFi 4 (802.11n, 2.4 GHz)} para el personal y \textbf{WiFi 5
+(802.11ac, 5 GHz)} para visitantes, con WPA2-PSK y AES. El enlace troncal entre sedes se
+dimensiona con un presupuesto de enlace a 11 GHz y 12 km, y el sitio remoto se describe
+con los parametros de un enlace GEO (latencia de ida y vuelta cercana a 600 ms) y su
+alternativa LEO (20--60 ms).
+
+Se incluye el analisis de doce riesgos con matriz probabilidad--impacto, un plan de
+continuidad con RTO y RPO por servicio, y el procedimiento de respaldo y restauracion de
+configuraciones mediante TFTP. Finalmente, se documentan las pruebas de aceptacion
+ejecutadas en Packet Tracer y se discuten las limitaciones del simulador frente a la
+tecnologia real (WiFi 6/7, antenas fisicas y satelites).
+
+\vspace{0.3cm}
+\noindent\textbf{Palabras clave:} VLAN, OSPF, NAT, ACL, WiFi 4, WiFi 5, 802.11ac,
+radioenlace, microondas, GEO, LEO, DHCP, DNS, HTTPS, analisis de riesgos.
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+\listoftables
+\vspace{1.2cm}
+\listoffigures
+
+\newpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Introduccion}
+% =====================================================================
+
+\subsection{Contexto y problema}
+
+Una empresa de servicios con presencia en tres ciudades necesita unificar su
+infraestructura de red. La sede central concentra la administracion, los servidores y la
+mayoria del personal; la sucursal de Guayaquil opera con un equipo reducido y no dispone
+de fibra optica hasta el edificio; el sitio remoto de la Amazonia solo es alcanzable por
+satelite. Ademas, la empresa ofrece WiFi a sus visitantes y necesita separar ese trafico
+de la red corporativa.
+
+El caso de estudio pide abordar explicitamente los medios inalambricos: la evolucion de
+WiFi 4 a WiFi 7, las bandas de frecuencia y las antenas, los radioenlaces de microondas y
+los satelites geoestacionarios (GEO) y de orbita baja (LEO). La red debe demostrar que
+esos medios se integran con los contenidos clasicos de la asignatura: direccionamiento,
+VLAN, enrutamiento, ACL, seguridad, riesgos y servicios de red.
+
+\subsection{Objetivos}
+
+\subsubsection*{Objetivo general}
+
+Disenar e implementar en Cisco Packet Tracer una red corporativa de tres sedes que
+integre medios guiados e inalambricos, con direccionamiento segmentado, enrutamiento
+dinamico, control de acceso y servicios centralizados, documentando las decisiones
+tecnicas y las limitaciones del simulador.
+
+\subsubsection*{Objetivos especificos}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Definir la topologia fisica y logica, el cableado estructurado y el presupuesto
+        de materiales de la solucion.
+  \item Disenar el plan de direccionamiento IPv4, las VLAN, el enrutamiento entre VLAN,
+        OSPF, NAT/PAT y las listas de control de acceso.
+  \item Identificar las amenazas propias de las redes inalambricas y definir los
+        controles tecnicos y la politica de acceso.
+  \item Elaborar el analisis de riesgos, la matriz probabilidad--impacto, el BIA y el
+        plan de recuperacion.
+  \item Configurar y validar los servicios DHCP, DNS y HTTP/HTTPS.
+  \item Verificar el funcionamiento integral mediante pruebas de aceptacion.
+\end{enumerate}
+
+\subsection{Alcance}
+
+El alcance incluye la sede central (18 dispositivos en total contando las tres sedes), el
+enlace microondas, el enlace satelital simulado, los servicios de red y la documentacion.
+Quedan fuera del alcance la telefonia IP, la videovigilancia, el despliegue fisico real y
+la configuracion de un proveedor de Internet real.
+
+\subsection{Metodologia}
+
+Se aplico un enfoque de diseno top--down: primero se levantaron los requerimientos, luego
+se diseno la topologia logica, despues el direccionamiento y el enrutamiento, y finally
+la seguridad y los servicios. Cada etapa se valido en Packet Tracer antes de pasar a la
+siguiente. Las decisiones se contrastaron con la documentacion oficial de Cisco y con las
+normas TIA/EIA-568 y IEEE 802.11.
+
+\subsection{Limitaciones de Packet Tracer 9.0.1}
+
+Es importante declarar las limitaciones de la herramienta para que el lector no confunda
+una simplificacion del simulador con un error de diseno:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Limitaciones del simulador y como se representan en el proyecto.}
+\label{tab:limitaciones}
+\begin{tabularx}{\textwidth}{L{4.2cm}L{5.4cm}X}
+\toprule
+\textbf{Elemento real} & \textbf{En Packet Tracer 9.0.1} & \textbf{Representacion en este trabajo} \\
+\midrule
+WiFi 6 (802.11ax) y WiFi 7 (802.11be) & No existen modelos de AP & Se documentan en el informe; el .pkt usa WiFi 4 y WiFi 5 \\
+Banda de 6 GHz & No disponible & Se explica teoricamente; no se implementa \\
+Antenas con ganancia, patron y downtilt & Los AP no modelan antenas & Se calculan y justifican en el informe (EIRP, azimut, elevacion) \\
+Satelites GEO/LEO & No existen & El tramo se modela con un Cloud-PT y latencia documentada \\
+Radioenlace de microondas & No hay radios ni antenas & Se modela como enlace PtP Ethernet y se dimensiona teoricamente \\
+WPA3 / 802.1X con RADIUS & WPA2-PSK unicamente & WPA2-PSK en el .pkt; WPA3-Enterprise como recomendacion \\
+Redireccion HTTP$\to$HTTPS & El servidor no permite rewrite & Se documenta el mecanismo real (HSTS/301) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Parte 1: Topologia, cableado estructurado, materiales y presupuesto}
+% =====================================================================
+
+\subsection{Requerimientos}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Requerimientos funcionales y no funcionales.}
+\label{tab:requerimientos}
+\begin{tabularx}{\textwidth}{L{2.2cm}X}
+\toprule
+\textbf{Tipo} & \textbf{Requerimiento} \\
+\midrule
+Funcional & Conectar 18 dispositivos en tres sedes con conectividad extremo a extremo. \\
+Funcional & Segmentar el trafico en VLAN de gestion, corporativo, invitados, servidores y transito. \\
+Funcional & Entregar direccionamiento automatico a usuarios cableados e inalambricos. \\
+Funcional & Publicar un portal web interno accesible por nombre DNS y por HTTPS. \\
+Funcional & Aislar a los invitados de la red corporativa y de los servidores. \\
+No funcional & Disponibilidad objetivo del 99.5\,\% en la sede central y 99\,\% en las sedes remotas. \\
+No funcional & Recuperacion de la configuracion de un router en menos de 2 horas (RTO). \\
+No funcional & Perdida maxima de datos de configuracion de 24 horas (RPO). \\
+No funcional & Escalabilidad para al menos 100 usuarios concurrentes por VLAN de usuarios. \\
+No funcional & Documentacion reproducible y presupuesto referencial con IVA. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Diseno jerarquico}
+
+La red se organiza en tres niveles:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Nucleo:} el router \texttt{R-CORE} concentra el enrutamiento entre VLAN,
+        la salida a Internet, el NAT y las ACL. Es el punto unico de falla de la sede
+        central, por lo que su recuperacion esta priorizada en el plan de continuidad.
+  \item \textbf{Distribucion:} el switch \texttt{SW-CORE} (3560-24PS) agrega los enlaces
+        de acceso y transporta las VLAN por troncales 802.1Q. Se eligio un switch de capa
+        3 por su capacidad de conmutacion y su soporte de funciones avanzadas, aunque en
+        este diseno opera en capa 2.
+  \item \textbf{Acceso:} los switches \texttt{SW-A1} y \texttt{SW-A2} (2960-24TT) conectan
+        usuarios cableados y puntos de acceso. En la sucursal, \texttt{SW-B} cumple la
+        misma funcion.
+\end{itemize}
+
+La Figura~\ref{fig:topologia} muestra la topologia logica completa. Los colores
+distinguen los dominios: verde para la sede central, ambar para la sucursal y violeta
+para el sitio remoto.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.99\textwidth}{!}{%
+\begin{tikzpicture}[
+  nodo/.style={draw=andes!70, fill=andesclaro, rounded corners=2pt, minimum width=1.55cm, minimum height=0.52cm, font=\scriptsize\bfseries, inner sep=2pt},
+  router/.style={nodo, fill=andes!22},
+  switch/.style={nodo, fill=ambar!22},
+  srv/.style={nodo, fill=violet!14},
+  pc/.style={nodo, fill=gray!14},
+  ap/.style={nodo, fill=cyan!12},
+  nube/.style={cloud, cloud puffs=9, cloud puff arc=110, draw=andes!60, fill=gray!8, minimum width=1.15cm, minimum height=0.7cm, font=\scriptsize\bfseries, aspect=1.5},
+  enlace/.style={draw=andes!80, thick},
+  wl/.style={draw=cyan!70!black, thick, dashed},
+  radio/.style={draw=ambar!90, thick, densely dotted},
+  sat/.style={draw=violet!80, thick, dash dot},
+  etq/.style={font=\tiny, fill=white, inner sep=1pt}
+]
+
+% nodos
+\node[nube] (isp) at (1.0,8.4) {ISP};
+\node[router] (rcore) at (3.9,8.4) {R-CORE};
+\node[switch] (score) at (3.9,6.5) {SW-CORE};
+\node[srv] (srv) at (3.9,4.5) {SRV-01};
+\node[switch] (swa1) at (1.2,5.1) {SW-A1};
+\node[switch] (swa2) at (6.5,5.1) {SW-A2};
+\node[ap] (apn1) at (1.2,3.3) {AP-N1};
+\node[ap] (apac1) at (6.5,3.3) {AP-AC1};
+\node[pc] (pcadm) at (-0.5,2.2) {PC-ADM};
+\node[pc] (prn) at (-0.5,1.0) {PRN-01};
+\node[pc] (lap1) at (2.6,1.7) {LAP-01};
+\node[pc] (phone) at (7.9,1.7) {PHONE-01};
+\node[router] (rb) at (8.6,8.4) {R-B};
+\node[switch] (swb) at (8.6,6.5) {SW-B};
+\node[pc] (pcb1) at (8.6,4.6) {PC-B1};
+\node[nube] (sat) at (6.1,7.5) {SAT-GEO};
+\node[router] (rrem) at (10.9,7.3) {R-REM};
+\node[pc] (laprem) at (10.9,5.5) {LAP-REM};
+
+% enlaces guiados
+\draw[enlace] (isp) -- node[etq,above] {200.1.1.0/30} (rcore);
+\draw[enlace] (rcore) -- node[etq,right] {troncal 802.1Q} (score);
+\draw[enlace] (score) -- node[etq,right] {VLAN 40} (srv);
+\draw[enlace] (score) -- node[etq,above left] {VLAN 10,20} (swa1);
+\draw[enlace] (score) -- node[etq,above right] {VLAN 30} (swa2);
+\draw[enlace] (swa1) -- (apn1);
+\draw[enlace] (swa2) -- (apac1);
+\draw[enlace] (swa1) -- node[etq,left] {VLAN 10} (pcadm);
+\draw[enlace] (swa1) -- node[etq,left] {VLAN 20} (prn);
+\draw[radio] (rcore) -- node[etq,above] {10.255.0.0/30} (rb);
+\draw[enlace] (rb) -- node[etq,right] {troncal} (swb);
+\draw[enlace] (swb) -- node[etq,right] {VLAN 50} (pcb1);
+\draw[enlace] (score) -- (sat);
+\draw[sat] (sat) -- node[etq,above] {10.255.1.0/30} (rrem);
+\draw[enlace] (rrem) -- node[etq,right] {LAN} (laprem);
+
+% enlaces inalambricos
+\draw[wl] (apn1) -- node[etq,right] {ANDES-CORP} (lap1);
+\draw[wl] (apac1) -- node[etq,left] {ANDES-GUEST} (phone);
+
+% leyenda
+\node[font=\tiny, anchor=west] at (-0.4,-0.2) {\textcolor{andes!80}{\rule{0.5cm}{1.2pt}} guiado};
+\node[font=\tiny, anchor=west] at (1.6,-0.2) {\textcolor{ambar!90}{\rule{0.5cm}{1.2pt}} microondas};
+\node[font=\tiny, anchor=west] at (4.0,-0.2) {\textcolor{violet!80}{\rule{0.5cm}{1.2pt}} satelite};
+\node[font=\tiny, anchor=west] at (5.9,-0.2) {\textcolor{cyan!70!black}{\rule{0.5cm}{1.2pt}} WiFi};
+\end{tikzpicture}%
+}
+\caption{Topologia logica de AndesNet (18 dispositivos, 15 enlaces guiados y 2 inalambricos).}
+\label{fig:topologia}
+\end{figure}
+
+\subsection{Cableado estructurado}
+
+El cableado sigue la norma \textbf{ANSI/TIA-568} y el esquema de administracion
+\textbf{TIA-606}. Se identifican seis subsistemas:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Entrada de servicios:} punto donde el proveedor entrega el enlace WAN.
+  \item \textbf{Backbone (vertical):} une el cuarto de equipos con los cuartos de
+        telecomunicaciones de cada piso.
+  \item \textbf{Horizontal:} del patch panel al puesto de trabajo, con longitud maxima de
+        90 m de cable permanente mas 10 m de latiguillos.
+  \item \textbf{Area de trabajo:} roseta, latiguillo y equipo terminal.
+  \item \textbf{Cuarto de telecomunicaciones:} rack, patch panels, switches y UPS.
+  \item \textbf{Administracion:} etiquetado, documentacion y registros.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Medios de transmision y su uso en el proyecto.}
+\label{tab:medios}
+\begin{tabularx}{\textwidth}{L{2.7cm}L{3.3cm}L{2.4cm}X}
+\toprule
+\textbf{Medio} & \textbf{Norma} & \textbf{Distancia} & \textbf{Uso en AndesNet} \\
+\midrule
+Cat 5e UTP & TIA/EIA-568-C.2 & 100 m & Latiguillos de escritorio y puertos de acceso \\
+Cat 6 UTP & TIA/EIA-568-C.2 & 100 m (10GBASE-T hasta 55 m) & Cableado horizontal de la sede central \\
+Cat 6A F/UTP & TIA/EIA-568-C.2 & 100 m (10GBASE-T) & Backbone de distribucion y servidores \\
+Fibra OM3 multimodo & TIA-492AAAC & 300 m (10GBASE-SR) & Backbone vertical del edificio \\
+Fibra OS2 monomodo & TIA-492CAAA & 10 km (1000BASE-LX) & Enlace futuro al proveedor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la sede central se propone Cat 6 para el cableado horizontal (soporta 1 Gbps con
+margen y permite migrar a 2.5/5GBASE-T en tramos cortos) y Cat 6A para el backbone entre
+el cuarto de equipos y los racks de distribucion. La fibra OM3 queda como reserva para
+el backbone vertical si la distancia supera los 90 m o si se requiere inmunidad
+electromagnetica.
+
+\subsection{WiFi 4 a WiFi 7: evolucion, bandas y capacidad}
+
+La Tabla~\ref{tab:wifi} resume las cuatro generaciones que cubre el caso de estudio.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Comparacion de las generaciones WiFi.}
+\label{tab:wifi}
+\begin{tabularx}{\textwidth}{L{1.6cm}L{1.5cm}L{1.5cm}L{1.6cm}L{1.9cm}L{2.0cm}X}
+\toprule
+\textbf{Generacion} & \textbf{Norma} & \textbf{Anio} & \textbf{Bandas} & \textbf{Ancho de canal} & \textbf{Modulacion} & \textbf{Capacidad maxima teorica} \\
+\midrule
+WiFi 4 & 802.11n & 2009 & 2.4 / 5 GHz & 20 / 40 MHz & 64-QAM & 600 Mbps (4$\times$4 MIMO) \\
+WiFi 5 & 802.11ac & 2013 & 5 GHz & 20 / 40 / 80 / 160 MHz & 256-QAM & 6.9 Gbps (8 flujos) \\
+WiFi 6 & 802.11ax & 2019 & 2.4 / 5 / 6 GHz & 20 / 40 / 80 / 160 MHz & 1024-QAM & 9.6 Gbps \\
+WiFi 7 & 802.11be & 2024 & 2.4 / 5 / 6 GHz & hasta 320 MHz & 4096-QAM & 46 Gbps \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Bandas de frecuencia}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{2.4 GHz (2400--2483.5 MHz):} 13 canales de 20 MHz, de los cuales solo
+        tres no se solapan (1, 6 y 11). Mayor alcance y penetracion, pero mas
+        interferencia de microondas, Bluetooth y redes vecinas. En el proyecto se usa el
+        canal 6 para \texttt{AP-N1}.
+  \item \textbf{5 GHz (5150--5850 MHz):} dividida en UNII-1 (36--48), UNII-2 (52--64, con
+        DFS), UNII-2 extendida (100--144, DFS) y UNII-3 (149--165). Ofrece 25 canales de
+        20 MHz y permite anchos de 80 y 160 MHz. Se usa el canal 36 para \texttt{AP-AC1}.
+  \item \textbf{6 GHz (5925--7125 MHz):} exclusiva de WiFi 6E/7, con 59 canales de 20 MHz
+        y sin compatibilidad con clientes antiguos. No esta disponible en Packet Tracer.
+\end{itemize}
+
+\subsubsection*{Tecnicas de capacidad}
+
+WiFi 4 introdujo MIMO y agregacion de canales; WiFi 5 agrego MU-MIMO en bajada y
+modulacion 256-QAM; WiFi 6 introdujo \textbf{OFDMA} (subportadoras asignadas a varios
+usuarios a la vez), \textbf{BSS Coloring} (reutilizacion espacial) y \textbf{TWT} (ahorro
+de energia); WiFi 7 agrega \textbf{Multi-Link Operation} (uso simultaneo de varias bandas)
+y canales de 320 MHz. En un diseno real, estas tecnicas se traducen en mayor densidad de
+clientes por AP y menor latencia, no solo en mayor velocidad de pico.
+
+\subsubsection*{Diseno inalambrico del caso}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Plan de radiofrecuencia de la sede central.}
+\label{tab:rf}
+\begin{tabularx}{\textwidth}{L{1.8cm}L{1.8cm}L{1.6cm}L{1.4cm}L{1.5cm}L{2.0cm}X}
+\toprule
+\textbf{AP} & \textbf{SSID} & \textbf{Norma} & \textbf{Banda} & \textbf{Canal} & \textbf{Seguridad} & \textbf{Usuarios previstos} \\
+\midrule
+AP-N1 & ANDES-CORP & 802.11n & 2.4 GHz & 6 & WPA2-PSK/AES & Personal, laptops, impresora WiFi \\
+AP-AC1 & ANDES-GUEST & 802.11ac & 5 GHz & 36 & WPA2-PSK/AES & Visitantes, smartphones \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La separacion de SSID y de VLAN garantiza que un invitado nunca comparta dominio de
+broadcast con el personal. La potencia se ajusta para que la celda de invitados cubra
+solo la recepcion y la sala de espera.
+
+\subsection{Antenas}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Tipos de antena, ganancia tipica y aplicacion.}
+\label{tab:antenas}
+\begin{tabularx}{\textwidth}{L{2.4cm}L{1.6cm}L{1.9cm}X}
+\toprule
+\textbf{Antena} & \textbf{Ganancia} & \textbf{Patron} & \textbf{Uso recomendado} \\
+\midrule
+Dipolo & 2.15 dBi & Omnidireccional & AP de escritorio, cobertura circular \\
+Omnidireccional de techo & 5--7 dBi & 360$^{\circ}$ & Pasillos y areas abiertas \\
+Panel & 10--17 dBi & Sectorial 60--90$^{\circ}$ & Sala de reuniones, pared de recepcion \\
+Sectorial & 15--18 dBi & 120$^{\circ}$ & Cobertura exterior de patio \\
+Yagi & 10--15 dBi & Directiva & Enlaces cortos punto a punto \\
+Parabolica & 23--40 dBi & Muy directiva & Radioenlaces de microondas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La potencia efectiva radiada se calcula con
+
+\begin{equation}
+\mathrm{EIRP\,[dBm]} = P_{tx} + G_{ant} - L_{cable}
+\label{eq:eirp}
+\end{equation}
+
+Por ejemplo, un AP con 18 dBm de transmision, antena de 5 dBi y 1.5 dB de perdida en el
+latiguillo entrega $\mathrm{EIRP} = 18 + 5 - 1.5 = 21.5$ dBm. En 2.4 GHz conviene no
+superar los 20 dBm de EIRP en interiores para reducir interferencia; en 5 GHz se puede
+trabajar con potencias algo mayores gracias a la mayor perdida de espacio libre.
+
+\subsection{Radioenlace de microondas}
+
+\subsubsection*{Bandas y criterios de seleccion}
+
+Los radioenlaces punto a punto operan tipicamente entre 6 y 38 GHz. A mayor frecuencia
+se obtiene mayor ganancia con antenas mas pequenas, pero la lluvia atenua mas y el
+alcance se reduce. Para 12 km en una zona tropical se elige \textbf{11 GHz}, una banda
+con buena disponibilidad y antenas parabolicas de 0.6 m.
+
+\subsubsection*{Linea de vista y zona de Fresnel}
+
+El enlace exige linea de vista despejada. El radio de la primera zona de Fresnel en el
+punto medio se calcula con
+
+\begin{equation}
+r_1 = 17.32\sqrt{\frac{d_1 d_2}{f\, d}}
+\label{eq:fresnel}
+\end{equation}
+
+con $d_1$, $d_2$ y $d$ en km, $f$ en GHz y $r_1$ en metros. Para $d_1=d_2=6$ km,
+$d=12$ km y $f=11$ GHz:
+
+\[
+r_1 = 17.32\sqrt{\frac{6\cdot 6}{11\cdot 12}} = 17.32\sqrt{0.2727} \approx 9.04\ \text{m}
+\]
+
+Se recomienda despejar al menos el 60\,\% del radio, es decir, \textbf{5.4 m} sobre los
+obstaculos, mas unos 3 m adicionales por la curvatura terrestre en el punto medio. En la
+practica, las antenas se instalan a 12--15 m de altura sobre torres o azoteas.
+
+\subsubsection*{Presupuesto de enlace}
+
+La perdida de espacio libre se calcula con
+
+\begin{equation}
+L_{fs} = 92.45 + 20\log_{10}(f_{\mathrm{GHz}}) + 20\log_{10}(d_{\mathrm{km}})
+\label{eq:fspl}
+\end{equation}
+
+Para 11 GHz y 12 km: $L_{fs} = 92.45 + 20.83 + 21.58 = 134.86$ dB.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Presupuesto de enlace del radioenlace Quito--Guayaquil.}
+\label{tab:presupuesto-enlace}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Parametro} & \textbf{Valor} & \textbf{Unidad} \\
+\midrule
+Frecuencia & 11 & GHz \\
+Distancia & 12 & km \\
+Potencia de transmision & 20 & dBm \\
+Ganancia antena TX & 32 & dBi \\
+Perdida en guia y conectores TX & 2.5 & dB \\
+Perdida de espacio libre & 134.86 & dB \\
+Ganancia antena RX & 32 & dBi \\
+Perdida en guia y conectores RX & 2.5 & dB \\
+\midrule
+\textbf{Potencia recibida} & \textbf{$-55.86$} & \textbf{dBm} \\
+Umbral del receptor (100 Mbps) & $-78$ & dBm \\
+\textbf{Margen bruto} & \textbf{22.14} & \textbf{dB} \\
+Reserva por lluvia y envejecimiento & 20 & dB \\
+\textbf{Margen neto} & \textbf{2.14} & \textbf{dB} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con ese margen el enlace alcanza una disponibilidad cercana al 99.9\,\% en la zona
+climatica del caso. Si se exigiera 99.99\,\%, habria que acortar el salto, bajar a
+7--8 GHz o usar antenas de mayor diametro. La disponibilidad se estima con el metodo de
+la Recomendacion ITU-R P.530, que relaciona la intensidad de lluvia con la atenuacion
+especifica.
+
+\subsection{Satelites GEO y LEO}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparacion entre satelites GEO y LEO.}
+\label{tab:geo-leo}
+\begin{tabularx}{\textwidth}{L{3.2cm}L{4.0cm}X}
+\toprule
+\textbf{Caracteristica} & \textbf{GEO} & \textbf{LEO} \\
+\midrule
+Altitud & 35\,786 km & 500--1200 km \\
+Periodo orbital & 24 h (geoestacionario) & 90--120 min \\
+Latencia de ida y vuelta & 480--600 ms & 20--60 ms \\
+Cobertura & $\approx$ 1/3 de la Tierra por satelite & Huella pequena; requiere constelacion \\
+Numero de satelites & 3 para cobertura casi global & Cientos o miles \\
+Antena terminal & VSAT de 1.2--2.4 m & VSAT pequena o antena plana \\
+Bandas & C, Ku, Ka & Ku, Ka \\
+Atenuacion por lluvia & Alta en Ku/Ka & Alta en Ku/Ka \\
+Handover & No aplica & Cada 5--10 min \\
+Costo del terminal & Medio & Medio-alto (antena con seguimiento) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[blue!8] (0,0) circle (1.6);
+  \draw[blue!50!black, thick] (0,0) circle (1.6);
+  \node[font=\scriptsize] at (0,0) {Tierra};
+
+  \draw[dashed, gray] (0,0) circle (2.5);
+  \draw[dashed, gray] (0,0) circle (4.0);
+
+  \fill[ambar] (2.5,0) circle (3pt);
+  \node[font=\scriptsize, above right] at (2.5,0) {LEO (550 km)};
+
+  \fill[violet] (0,4.0) circle (3pt);
+  \node[font=\scriptsize, above] at (0,4.0) {GEO (35\,786 km)};
+
+  \draw[<->, thick, andes] (1.6,0) -- node[below,font=\tiny] {RTT 20--60 ms} (2.5,0);
+  \draw[<->, thick, violet] (0,1.6) -- node[right,font=\tiny] {RTT 480--600 ms} (0,4.0);
+
+  \node[font=\tiny, gray, anchor=north] at (0,-4.3) {Diagrama esquematico, no a escala.};
+\end{tikzpicture}
+\caption{Comparacion conceptual de las orbitas GEO y LEO y su latencia.}
+\label{fig:geo-leo}
+\end{figure}
+
+Para el sitio remoto se propone un enlace GEO en banda Ku con VSAT de 1.8 m, 10 Mbps de
+bajada y 2 Mbps de subida, y se deja documentada la migracion a LEO (Starlink u operador
+regional) cuando este disponible, por su menor latencia y su mejor desempeno para
+voz y videoconferencia.
+
+\subsection{Materiales y presupuesto}
+
+El presupuesto es referencial, en dolares estadounidenses, con precios de mercado de
+2026 para equipos nuevos o refurbished certificados. Incluye IVA del 15\,\% y una
+contingencia del 5\,\%.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Presupuesto referencial de materiales e instalacion.}
+\label{tab:presupuesto}
+\begin{tabularx}{\textwidth}{clXrrr}
+\toprule
+\textbf{\#} & \textbf{Cant.} & \textbf{Descripcion} & \textbf{Unit.} & \textbf{Subtotal} & \\
+\midrule
+1 & 3 & Router Cisco 2911 (refurbished) & 250.00 & 750.00 & \\
+2 & 1 & Switch Cisco 3560-24PS & 220.00 & 220.00 & \\
+3 & 3 & Switch Cisco 2960-24TT & 70.00 & 210.00 & \\
+4 & 1 & Access Point 802.11n (Aironet 1600) & 90.00 & 90.00 & \\
+5 & 1 & Access Point 802.11ac (Aironet 2700) & 210.00 & 210.00 & \\
+6 & 1 & Servidor 1U (Xeon, 32 GB, 2$\times$SSD) & 1450.00 & 1450.00 & \\
+7 & 2 & Computador de escritorio & 550.00 & 1100.00 & \\
+8 & 2 & Laptop corporativa & 800.00 & 1600.00 & \\
+9 & 1 & Impresora laser de red & 280.00 & 280.00 & \\
+10 & 1 & Smartphone de pruebas & 320.00 & 320.00 & \\
+11 & 2 & Radio IDU 11 GHz & 1200.00 & 2400.00 & \\
+12 & 2 & Antena parabolica 0.6 m, 11 GHz & 800.00 & 1600.00 & \\
+13 & 1 & Terminal VSAT banda Ku con instalacion & 2800.00 & 2800.00 & \\
+14 & 1 & Rack de pared 12U & 260.00 & 260.00 & \\
+15 & 2 & Patch panel 24 puertos Cat 6 & 45.00 & 90.00 & \\
+16 & 40 & Jack keystone Cat 6 & 4.00 & 160.00 & \\
+17 & 2 & Caja de cable Cat 6 (305 m) & 110.00 & 220.00 & \\
+18 & 40 & Latiguillo Cat 6 (1--3 m) & 5.00 & 200.00 & \\
+19 & 1 & Fibra OM3 50 m con pigtails & 180.00 & 180.00 & \\
+20 & 2 & Modulo SFP 1000BASE-SX & 60.00 & 120.00 & \\
+21 & 2 & UPS 1500 VA & 350.00 & 700.00 & \\
+22 & 1 & Canaleta, bandeja y accesorios & 450.00 & 450.00 & \\
+23 & 1 & Certificacion y mano de obra & 1800.00 & 1800.00 & \\
+24 & 1 & Instalacion de torre y alineacion & 2200.00 & 2200.00 & \\
+\midrule
+\multicolumn{4}{r}{\textbf{Subtotal}} & \textbf{19\,410.00} & \\
+\multicolumn{4}{r}{IVA 15\,\%} & 2\,911.50 & \\
+\multicolumn{4}{r}{Contingencia 5\,\%} & 970.50 & \\
+\multicolumn{4}{r}{\textbf{Total}} & \textbf{23\,292.00} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El rubro mas alto corresponde a los enlaces (radio y VSAT), seguido por el servidor y los
+equipos de usuario. Una alternativa de menor costo es arrendar el enlace satelital por
+servicio en lugar de comprar el terminal, lo que traslada el gasto a una cuota mensual.
+
+% =====================================================================
+\section{Parte 2: Direccionamiento, VLAN, enrutamiento y ACL}
+% =====================================================================
+
+\subsection{Criterios de direccionamiento}
+
+Se utiliza el bloque privado \texttt{10.0.0.0/8} de la RFC 1918, organizado en subredes
+\texttt{/24} para las VLAN de usuarios y \texttt{/30} para los enlaces punto a punto. La
+eleccion de \texttt{/24} en las VLAN deja 254 direcciones utiles por segmento, suficiente
+para el crecimiento previsto, y simplifica la operacion y el troubleshooting. Los enlaces
+WAN usan \texttt{/30} porque solo necesitan dos direcciones y asi se evita el desperdicio
+de un \texttt{/24} por enlace. Las loopbacks de los routers se configuran como
+\texttt{/32}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Plan de direccionamiento IPv4.}
+\label{tab:direccionamiento}
+\begin{tabularx}{\textwidth}{L{1.4cm}L{2.5cm}L{2.3cm}L{2.2cm}X}
+\toprule
+\textbf{VLAN} & \textbf{Red} & \textbf{Mascara} & \textbf{Gateway} & \textbf{Uso} \\
+\midrule
+10 & 10.10.10.0 & 255.255.255.0 & 10.10.10.1 & Gestion de switches y PC-ADM \\
+20 & 10.10.20.0 & 255.255.255.0 & 10.10.20.1 & Personal, impresora, AP-N1 \\
+30 & 10.10.30.0 & 255.255.255.0 & 10.10.30.1 & Invitados, AP-AC1 \\
+40 & 10.10.40.0 & 255.255.255.0 & 10.10.40.1 & Servidores (SRV-01) \\
+99 & 10.255.1.0 & 255.255.255.252 & 10.255.1.1 & Transito al sitio remoto \\
+--- & 10.20.10.0 & 255.255.255.0 & 10.20.10.1 & Gestion de la sucursal \\
+--- & 10.20.50.0 & 255.255.255.0 & 10.20.50.1 & Usuarios de la sucursal \\
+--- & 10.30.60.0 & 255.255.255.0 & 10.30.60.1 & LAN del sitio remoto \\
+--- & 10.255.0.0 & 255.255.255.252 & 10.255.0.1 & Enlace microondas \\
+--- & 200.1.1.0 & 255.255.255.252 & 200.1.1.1 & Enlace al ISP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los servidores y los equipos de administracion usan direccionamiento estatico; los
+usuarios cableados e inalambricos reciben la configuracion por DHCP con reserva de las
+primeras 99 direcciones de cada subred para infraestructura.
+
+\subsection{VLAN y troncales 802.1Q}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Definicion de VLAN y puertos asociados.}
+\label{tab:vlans}
+\begin{tabularx}{\textwidth}{L{1.1cm}L{2.0cm}L{2.2cm}L{2.0cm}X}
+\toprule
+\textbf{ID} & \textbf{Nombre} & \textbf{Red} & \textbf{Puertos de acceso} & \textbf{Proposito} \\
+\midrule
+10 & MGMT & 10.10.10.0/24 & SW-A1 Fa0/2 & Administracion y PC-ADM \\
+20 & CORP & 10.10.20.0/24 & SW-A1 Fa0/3--4 & Personal y AP corporativo \\
+30 & GUEST & 10.10.30.0/24 & SW-A2 Fa0/2 & Invitados y AP de visitantes \\
+40 & SERVERS & 10.10.40.0/24 & SW-CORE Fa0/5 & Servidores \\
+50 & USERS-B & 10.20.50.0/24 & SW-B Fa0/2 & Usuarios de la sucursal \\
+99 & TRANSIT-SAT & 10.255.1.0/30 & SW-CORE Fa0/6 & Transito satelital \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los enlaces entre switches son troncales 802.1Q. La etiqueta 802.1Q inserta cuatro bytes
+en la trama Ethernet: el identificador de protocolo (TPID, \texttt{0x8100}), tres bits de
+prioridad (PCP), un bit de indicador de descarte (DEI) y doce bits de identificador de
+VLAN (VID), lo que permite hasta 4094 VLAN. La VLAN nativa viaja sin etiqueta; por
+seguridad se recomienda cambiarla a una VLAN no utilizada, pero en este laboratorio se
+mantiene la VLAN 1 por defecto para no complicar la configuracion inicial.
+
+\begin{lstlisting}[style=ios,caption={Configuracion de VLAN y troncales en SW-CORE.},label={lst:swcore}]
+hostname SW-CORE
+vlan 10
+ name MGMT
+vlan 20
+ name CORP
+vlan 30
+ name GUEST
+vlan 40
+ name SERVERS
+vlan 99
+ name TRANSIT-SAT
+exit
+interface range FastEthernet0/1-3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+exit
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 40
+exit
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 99
+exit
+interface Vlan10
+ ip address 10.10.10.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.10.10.1
+\end{lstlisting}
+
+\subsection{Enrutamiento entre VLAN: router-on-a-stick}
+
+Como el enrutamiento entre VLAN se concentra en \texttt{R-CORE}, se usa una unica
+interfaz fisica con cinco subinterfaces, una por VLAN, cada una con su direccion IP y su
+etiqueta \texttt{encapsulation dot1Q}. Esta solucion reduce el costo frente a un switch
+capa 3 con SVIs y es facil de auditar, aunque tiene dos desventajas: todo el trafico
+inter-VLAN pasa por un solo enlace y el router es un punto unico de falla.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Subinterfaces de R-CORE.}
+\label{tab:subinterfaces}
+\begin{tabular}{llll}
+\toprule
+\textbf{Subinterfaz} & \textbf{VLAN} & \textbf{IP} & \textbf{Funcion adicional} \\
+\midrule
+\texttt{Gi0/1.10} & 10 & 10.10.10.1/24 & NAT inside \\
+\texttt{Gi0/1.20} & 20 & 10.10.20.1/24 & DHCP relay, NAT inside, ACL CORP-IN \\
+\texttt{Gi0/1.30} & 30 & 10.10.30.1/24 & DHCP relay, NAT inside, ACL GUEST-IN \\
+\texttt{Gi0/1.40} & 40 & 10.10.40.1/24 & NAT inside \\
+\texttt{Gi0/1.99} & 99 & 10.255.1.1/30 & NAT inside \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[style=ios,caption={Subinterfaces de R-CORE y relay DHCP.},label={lst:roas}]
+interface GigabitEthernet0/1
+ no shutdown
+exit
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+ ip nat inside
+exit
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.40.10
+ ip nat inside
+ ip access-group CORP-IN in
+exit
+interface GigabitEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.0
+ ip helper-address 10.10.40.10
+ ip nat inside
+ ip access-group GUEST-IN in
+exit
+\end{lstlisting}
+
+\subsection{Enrutamiento dinamico con OSPF}
+
+Se eligio OSPF de area unica porque converge rapido, soporta VLSM y no tiene las
+limitaciones de distancia de RIP. Cada router usa un \texttt{router-id} explicito y
+anuncia sus redes con la mascara wildcard correspondiente. El router de borde
+\texttt{R-CORE} inyecta la ruta por defecto con \texttt{default-information originate},
+de modo que las sedes aprenden la salida a Internet sin configurar rutas estaticas
+manuales.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Parametros OSPF por router.}
+\label{tab:ospf}
+\begin{tabularx}{\textwidth}{L{1.7cm}L{1.7cm}L{4.6cm}X}
+\toprule
+\textbf{Router} & \textbf{Router-ID} & \textbf{Redes anunciadas} & \textbf{Rol} \\
+\midrule
+R-CORE & 1.1.1.1 & 10.10.0.0/16, 10.255.0.0/30, 10.255.1.0/30 & Borde, origina la ruta por defecto \\
+R-B & 2.2.2.2 & 10.20.0.0/16, 10.255.0.0/30 & Sucursal \\
+R-REM & 3.3.3.3 & 10.30.60.0/24, 10.255.1.0/30 & Sitio remoto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los temporizadores por defecto (hello 10 s, dead 40 s) son adecuados para enlaces
+cableados. Para el enlace satelital, cuya latencia es de cientos de milisegundos, se
+recomienda aumentar el \texttt{dead interval} a 120 s para evitar caidas falsas por
+perdida de paquetes de hello.
+
+\begin{lstlisting}[style=ios,caption={Configuracion OSPF en R-CORE.},label={lst:ospf}]
+router ospf 1
+ router-id 1.1.1.1
+ network 10.10.0.0 0.0.255.255 area 0
+ network 10.255.0.0 0.0.0.3 area 0
+ network 10.255.1.0 0.0.0.3 area 0
+ default-information originate
+exit
+ip route 0.0.0.0 0.0.0.0 200.1.1.1
+\end{lstlisting}
+
+\subsection{NAT y PAT}
+
+El acceso a Internet se resuelve con PAT (NAT con sobrecarga) en \texttt{R-CORE}: todas
+las redes internas se traducen a la direccion publica \texttt{200.1.1.2}. La interfaz
+\texttt{Gi0/0} se marca como \texttt{outside} y las subinterfaces internas como
+\texttt{inside}. La ACL 1 define que redes se traducen; deliberadamente no incluye el
+bloque \texttt{10.255.0.0/24} de los enlaces WAN, que nunca debe salir traducido.
+
+\begin{lstlisting}[style=ios,caption={NAT/PAT en R-CORE.},label={lst:nat}]
+access-list 1 permit 10.10.0.0 0.0.255.255
+access-list 1 permit 10.20.0.0 0.0.255.255
+access-list 1 permit 10.30.0.0 0.0.255.255
+interface GigabitEthernet0/0
+ ip address 200.1.1.2 255.255.255.252
+ ip nat outside
+ no shutdown
+exit
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ejemplos de traduccion NAT observados en la verificacion.}
+\label{tab:nat}
+\begin{tabular}{llll}
+\toprule
+\textbf{Inside local} & \textbf{Inside global} & \textbf{Destino} & \textbf{Servicio} \\
+\midrule
+10.10.10.10:1025 & 200.1.1.2:1025 & 8.8.8.8:80 & HTTP \\
+10.10.20.100:2048 & 200.1.1.2:2048 & 8.8.8.8:443 & HTTPS \\
+10.10.30.100:3072 & 200.1.1.2:3072 & 8.8.8.8:53 & DNS \\
+10.20.50.100:4096 & 200.1.1.2:4096 & 8.8.8.8:80 & HTTP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El NAT resuelve la salida, pero impide que un equipo externo inicie conexiones hacia la
+red interna. Para publicar el servidor web en el futuro se requeriria un \texttt{ip nat
+inside source static} con redireccion de puertos, decision que se deja fuera del alcance
+por razones de seguridad.
+
+\subsection{Listas de control de acceso}
+
+Se aplican tres ACL extendidas. La logica es: los invitados solo pueden resolver nombres
+con el DNS interno, navegar por HTTP/HTTPS y hacer ping hacia Internet, pero no alcanzar
+ninguna red interna; el trafico corporativo no puede entrar a la VLAN de invitados; y el
+trafico que llega de Internet solo se acepta si pertenece a una conexion establecida.
+
+\begin{table}[H]
+\centering
+\small
+\caption{ACL del diseno.}
+\label{tab:acls}
+\begin{tabularx}{\textwidth}{L{2.1cm}L{2.2cm}L{3.0cm}X}
+\toprule
+\textbf{Nombre} & \textbf{Aplicada en} & \textbf{Sentido} & \textbf{Reglas principales} \\
+\midrule
+GUEST-IN & Gi0/1.30 & Entrada & Permite DNS a 10.10.40.10, HTTP, HTTPS e ICMP; niega 10.10/16, 10.20/16, 10.30/16 y 10.255/16 \\
+CORP-IN & Gi0/1.20 & Entrada & Niega el acceso a la VLAN 30; permite el resto \\
+OUTSIDE-IN & Gi0/0 & Entrada & Permite TCP establecido e ICMP; niega el resto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[style=ios,caption={ACL de invitados, corporativa y de borde.},label={lst:acl}]
+ip access-list extended GUEST-IN
+ permit udp any host 10.10.40.10 eq 53
+ deny ip any 10.10.0.0 0.0.255.255
+ deny ip any 10.20.0.0 0.0.255.255
+ deny ip any 10.30.0.0 0.0.255.255
+ deny ip any 10.255.0.0 0.0.255.255
+ permit tcp any any eq 80
+ permit tcp any any eq 443
+ permit icmp any any
+ deny ip any any
+ip access-list extended CORP-IN
+ deny ip any 10.10.30.0 0.0.0.255
+ permit ip any any
+ip access-list extended OUTSIDE-IN
+ permit tcp any any established
+ permit icmp any any
+ deny ip any any
+\end{lstlisting}
+
+El orden de las reglas es critico: las denegaciones hacia las redes internas deben ir
+antes de los permisos generales, porque IOS evalua de arriba hacia abajo y se detiene en
+la primera coincidencia. Ademas, toda ACL extendida termina en un \texttt{deny ip any
+any} implicito, que en este caso se hace explicito para que quede documentado.
+
+\subsection{Verificacion de la Parte 2}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comandos de verificacion y resultado esperado.}
+\label{tab:verif-p2}
+\begin{tabularx}{\textwidth}{L{3.6cm}L{3.4cm}X}
+\toprule
+\textbf{Comando} & \textbf{Equipo} & \textbf{Resultado esperado} \\
+\midrule
+\texttt{show ip interface brief} & R-CORE & 7 interfaces up/up con sus IP \\
+\texttt{show vlan brief} & SW-CORE & VLAN 10, 20, 30, 40 y 99 activas \\
+\texttt{show interfaces trunk} & SW-CORE & Fa0/1--3 en trunking, VLAN permitidas correctas \\
+\texttt{show ip ospf neighbor} & R-CORE & 2 vecinos en estado FULL \\
+\texttt{show ip route} & R-CORE & Ruta S* por 200.1.1.1 y rutas O a 10.20/16 y 10.30.60.0/24 \\
+\texttt{show ip nat translations} & R-CORE & Traducciones activas despues de navegar \\
+\texttt{show access-lists} & R-CORE & Contadores de permit y deny coherentes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Parte 3: Amenazas, controles y politica de acceso}
+% =====================================================================
+
+\subsection{Modelo de amenazas}
+
+La superficie de ataque de AndesNet combina tres frentes: el medio inalambrico, que es
+compartido y susceptible de escucha; los enlaces remotos, que dependen de terceros
+(proveedor de microondas y operador satelital); y los servicios centralizados, que
+concentran el valor de la informacion. Los activos criticos son la base de datos de
+clientes, el servidor web, las credenciales de administracion y la configuracion de los
+routers. Los actores van desde un visitante curioso hasta un atacante con motivacion
+economica o un empleado descontento.
+
+El modelado se apoya en la triada CIA (confidencialidad, integridad y disponibilidad) y en
+el catalogo de amenazas de la NIST SP 800-153 para redes inalambricas.
+
+\subsection{Catalogo de amenazas}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Catalogo de amenazas y controles asociados.}
+\label{tab:amenazas}
+\begin{tabularx}{\textwidth}{L{0.7cm}L{2.9cm}L{3.2cm}L{1.2cm}X}
+\toprule
+\textbf{ID} & \textbf{Amenaza} & \textbf{Vector} & \textbf{Impacto} & \textbf{Control principal} \\
+\midrule
+A1 & Punto de acceso no autorizado (rogue AP) & AP conectado a la LAN sin permiso & Alto & Port-security, monitoreo de puertos, WIDS \\
+A2 & Gemelo malvado (evil twin) & SSID clonado con portal falso & Alto & WPA2, educacion, certificados, 802.1X \\
+A3 & Desautenticacion forzada & Tramas de gestion falsas & Medio & PMF (802.11w), WIDS \\
+A4 & Intercepcion de credenciales & Sniffer en red abierta & Alto & WPA2/WPA3, HTTPS, no usar HTTP para login \\
+A5 & Suplantacion de MAC & Cambio de MAC del cliente & Medio & Port-security, 802.1X, DHCP snooping \\
+A6 & Inundacion de tabla MAC & Tramas con MAC falsas & Medio & Port-security, limites por puerto \\
+A7 & Salto de VLAN (VLAN hopping) & Doble etiquetado o DTP & Alto & Deshabilitar DTP, VLAN nativa dedicada \\
+A8 & Envenenamiento ARP & Respuestas ARP falsas & Alto & Dynamic ARP Inspection, ACL \\
+A9 & DHCP starvation / rogue DHCP & Solicitudes masivas o servidor falso & Medio & DHCP snooping, port-security \\
+A10 & DDoS al portal web & Trafico masivo desde Internet & Medio & ACL de borde, rate limiting, ISP \\
+A11 & Ransomware en servidores & Phishing o credenciales robadas & Critico & Segmentacion, backups, EDR, MFA \\
+A12 & Robo de equipo con credenciales & Hurto de laptop o telefono & Alto & Cifrado de disco, MFA, borrado remoto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Controles tecnicos}
+
+\subsubsection*{Seguridad de la red inalambrica}
+
+WPA2-PSK con AES es el minimo aceptable y es lo que permite Packet Tracer. En produccion
+se recomienda migrar a \textbf{WPA3-Enterprise} con 802.1X y EAP-TLS, que elimina la clave
+compartida y permite revocar el acceso de un usuario sin cambiar la contrasena de todos.
+Tambien se recomienda habilitar \textbf{Protected Management Frames} (802.11w) para
+frenar los ataques de desautenticacion, y separar el SSID de invitados en su propia VLAN,
+como se hizo en este diseno.
+
+Ocultar el SSID no es un control de seguridad: el nombre viaja en las tramas de baliza y
+cualquier analizador lo descubre. Del mismo modo, el filtrado por MAC se puede evadir con
+suplantacion, por lo que se usa solo como control complementario.
+
+\subsubsection*{Segmentacion y control de acceso}
+
+La separacion en VLAN limita el dominio de broadcast y contiene un incidente. La ACL
+\texttt{GUEST-IN} impide que un visitante alcance las redes \texttt{10.10.0.0/16},
+\texttt{10.20.0.0/16}, \texttt{10.30.0.0/16} y \texttt{10.255.0.0/16}, mientras que
+\texttt{CORP-IN} evita que el personal acceda a la VLAN de invitados. La ACL
+\texttt{OUTSIDE-IN} reduce la exposicion del borde.
+
+\subsubsection*{Proteccion de puertos y de la conmutacion}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Port-security} con MAC sticky y violacion \texttt{restrict} en los puertos
+        de usuarios cableados: si se conecta un equipo distinto, el puerto deja de
+        aprender y registra la violacion.
+  \item \textbf{Deshabilitar puertos no usados} con \texttt{shutdown} para reducir la
+        superficie de conexion fisica.
+  \item \textbf{DHCP snooping} y \textbf{Dynamic ARP Inspection} en los switches de acceso
+        (recomendados; Packet Tracer no los simula en todos los modelos).
+  \item \textbf{Deshabilitar DTP} en los puertos de acceso y fijar los troncales en modo
+        \texttt{trunk} explicito para evitar negociaciones no deseadas.
+\end{itemize}
+
+\subsubsection*{Administracion segura}
+
+El acceso de gestion usa SSH v2 con usuario local y contrasena cifrada; Telnet se evita.
+Se define \texttt{enable secret} (hash) en lugar de \texttt{enable password} (texto
+plano), se habilita \texttt{service password-encryption} y se limita el acceso VTY a SSH.
+En un entorno real se agregaria un servidor TACACS+ o RADIUS para centralizar la
+autenticacion y registrar los comandos ejecutados.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Controles implementados en Packet Tracer y su equivalente real.}
+\label{tab:controles}
+\begin{tabularx}{\textwidth}{L{3.2cm}L{3.0cm}X}
+\toprule
+\textbf{Control} & \textbf{Implementacion en el .pkt} & \textbf{Equivalente en produccion} \\
+\midrule
+Autenticacion WiFi & WPA2-PSK AES & WPA3-Enterprise con 802.1X/EAP-TLS \\
+Aislamiento de invitados & VLAN 30 + ACL GUEST-IN & VLAN dedicada + firewall + captive portal \\
+Control de puertos & Port-security sticky & 802.1X por puerto + NAC \\
+Acceso de gestion & SSH v2 + usuario local & TACACS+/RADIUS + MFA \\
+Filtrado de borde & ACL OUTSIDE-IN & Firewall stateful + IPS \\
+Respaldo de configuracion & TFTP en SRV-01 & Gestor de configuracion + versionado \\
+Segmentacion & 5 VLAN + trunk 802.1Q & Microsegmentacion + SD-Access \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Politica de acceso}
+
+La politica define quien puede usar que recurso, desde donde y con que autenticacion.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Roles, permisos y restricciones.}
+\label{tab:roles}
+\begin{tabularx}{\textwidth}{L{2.0cm}L{3.6cm}L{2.6cm}L{1.8cm}X}
+\toprule
+\textbf{Rol} & \textbf{Recursos permitidos} & \textbf{Autenticacion} & \textbf{Horario} & \textbf{Restricciones} \\
+\midrule
+Administrador & Routers, switches, servidor & SSH con usuario y clave & 24/7 & Solo desde VLAN 10; registro de comandos \\
+Empleado & Correo, intranet, archivos & Dominio + WiFi corporativo & 07:00--20:00 & Sin acceso a servidores ni a VLAN 30 \\
+Invitado & Internet y DNS & Clave WiFi de invitados & 08:00--22:00 & Bloqueado hacia toda red interna \\
+Proveedor & Enlaces WAN & Credencial del operador & Segun contrato & Acceso limitado al equipo contratado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Reglas de la politica}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Toda persona con acceso a la red debe estar identificada; no se permite acceso
+        anonimo a la VLAN corporativa.
+  \item Las contrasenas deben tener al menos 12 caracteres, mayusculas, minusculas,
+        numeros y simbolos, y rotarse cada 90 dias. Las de administracion no se comparten.
+  \item El acceso de invitados es solo a Internet; no se permite acceso a impresoras,
+        servidores ni equipos del personal.
+  \item Los equipos personales deben tener antivirus, disco cifrado y actualizaciones al
+        dia antes de conectarse.
+  \item Todo incidente se reporta al responsable de TI en menos de 24 horas y se registra
+        en la bitacora.
+  \item El acceso de un empleado se revoca el mismo dia de su salida (proceso de
+        offboarding).
+  \item Las configuraciones de red se respaldan semanalmente y se conservan al menos tres
+        versiones.
+\end{enumerate}
+
+\subsection{Lista de verificacion de endurecimiento}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Lista de verificacion de seguridad.}
+\label{tab:hardening}
+\begin{tabularx}{\textwidth}{L{6.4cm}L{2.2cm}X}
+\toprule
+\textbf{Control} & \textbf{Estado} & \textbf{Observacion} \\
+\midrule
+WPA2-PSK con AES en ambos SSID & Implementado & Clave de 12--13 caracteres \\
+SSID de invitados en VLAN separada & Implementado & VLAN 30 \\
+ACL de invitados aplicada & Implementado & Contadores verificados \\
+Port-security en puertos de usuario & Implementado & MAC sticky \\
+Puertos no usados apagados & Implementado & \texttt{shutdown} en rangos \\
+SSH en routers & Implementado & Clave RSA de 1024 bits \\
+Telnet deshabilitado & Implementado & \texttt{transport input ssh} \\
+Contrasenas cifradas & Implementado & \texttt{service password-encryption} \\
+DHCP snooping & Recomendado & No simulado en PT \\
+Dynamic ARP Inspection & Recomendado & No simulado en PT \\
+WPA3-Enterprise & Recomendado & No disponible en PT \\
+MFA para administracion & Recomendado & Fuera del simulador \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Parte 4: Analisis de riesgos y plan de recuperacion}
+% =====================================================================
+
+\subsection{Metodologia}
+
+El analisis sigue el ciclo de \textbf{ISO 31000}: identificar, analizar, evaluar y tratar
+los riesgos, con monitoreo continuo. La probabilidad y el impacto se valoran en una escala
+de 1 a 5 y el nivel de riesgo se obtiene como
+
+\begin{equation}
+R = P \times I
+\label{eq:riesgo}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Escalas de probabilidad, impacto y nivel de riesgo.}
+\label{tab:escalas}
+\begin{tabularx}{\textwidth}{L{1.2cm}L{3.6cm}L{1.2cm}X}
+\toprule
+\textbf{Valor} & \textbf{Probabilidad} & \textbf{Valor} & \textbf{Impacto} \\
+\midrule
+1 & Muy baja (menos de 1 vez cada 5 anos) & 1 & Insignificante \\
+2 & Baja (1 vez cada 2--5 anos) & 2 & Menor (molestia operativa) \\
+3 & Media (1 vez al ano) & 3 & Moderado (perdida de un servicio) \\
+4 & Alta (1 vez al trimestre) & 4 & Mayor (perdida de datos o varias horas) \\
+5 & Muy alta (mensual) & 5 & Catastrofico (parada total o perdida legal) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Niveles: \textbf{1--4 bajo} (aceptar y monitorear), \textbf{5--9 medio} (mitigar a medio
+plazo), \textbf{10--14 alto} (mitigar a corto plazo) y \textbf{15--25 critico} (accion
+inmediata).
+
+\subsection{Inventario de activos}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Activos de informacion y su criticidad (C: confidencialidad, I: integridad, D: disponibilidad).}
+\label{tab:activos}
+\begin{tabularx}{\textwidth}{L{3.6cm}L{4.4cm}C{0.7cm}C{0.7cm}C{0.7cm}}
+\toprule
+\textbf{Activo} & \textbf{Descripcion} & \textbf{C} & \textbf{I} & \textbf{D} \\
+\midrule
+Base de datos de clientes & Informacion comercial en SRV-01 & 5 & 5 & 4 \\
+Portal web & Imagen corporativa y formularios & 3 & 4 & 4 \\
+Credenciales de red & Usuarios y claves de administracion & 5 & 5 & 3 \\
+Configuracion de routers & Reglas de enrutamiento y ACL & 4 & 5 & 5 \\
+Servicio DHCP/DNS & Direccionamiento y resolucion & 2 & 4 & 5 \\
+Enlace microondas & Conectividad con la sucursal & 2 & 3 & 5 \\
+Enlace satelital & Conectividad con el sitio remoto & 2 & 3 & 4 \\
+Equipos de usuario & Laptops, PCs y moviles & 3 & 2 & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Matriz de riesgos}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.45cm]
+\foreach \p in {1,...,5}{
+  \foreach \i in {1,...,5}{
+    \pgfmathtruncatemacro{\n}{\p*\i}
+    \ifnum\n<5
+      \def\col{green!22}
+    \else\ifnum\n<10
+      \def\col{yellow!45}
+    \else\ifnum\n<15
+      \def\col{orange!45}
+    \else
+      \def\col{red!45}
+    \fi\fi\fi
+    \fill[\col] (\p-1,\i-1) rectangle ++(1,1);
+    \draw[white,line width=1.2pt] (\p-1,\i-1) rectangle ++(1,1);
+  }
+}
+\node[font=\scriptsize\bfseries] at (0.5,4.5) {R12};
+\node[font=\scriptsize\bfseries] at (1.5,4.5) {R3};
+\node[font=\scriptsize\bfseries] at (2.5,4.5) {R1};
+\node[font=\tiny,align=center] at (1.5,3.5) {R7\\R8\\R11};
+\node[font=\tiny,align=center] at (2.5,3.5) {R2\\R6};
+\node[font=\tiny,align=center] at (1.5,2.5) {R9\\R10};
+\node[font=\tiny,align=center] at (2.5,2.5) {R4\\R5};
+
+\foreach \p in {1,...,5}{ \node[font=\scriptsize] at (\p-0.5,-0.3) {\p}; }
+\foreach \i in {1,...,5}{ \node[font=\scriptsize] at (-0.35,\i-0.5) {\i}; }
+\node[font=\small\bfseries] at (2.5,-0.95) {Probabilidad};
+\node[font=\small\bfseries, rotate=90] at (-1.05,2.5) {Impacto};
+\end{tikzpicture}
+\caption{Matriz de riesgos 5$\times$5 con la ubicacion de los doce riesgos identificados.}
+\label{fig:matriz}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Registro de riesgos y tratamiento.}
+\label{tab:riesgos}
+\begin{tabularx}{\textwidth}{L{0.7cm}L{3.6cm}C{0.5cm}C{0.5cm}C{0.7cm}L{3.0cm}X}
+\toprule
+\textbf{ID} & \textbf{Riesgo} & \textbf{P} & \textbf{I} & \textbf{Nivel} & \textbf{Tratamiento} & \textbf{Responsable} \\
+\midrule
+R1 & Ransomware en SRV-01 & 3 & 5 & 15 & Mitigar: backups, EDR, segmentacion & TI \\
+R2 & Evil twin en recepcion & 3 & 4 & 12 & Mitigar: WPA2, educacion, WIDS & Redes \\
+R3 & Intercepcion de credenciales & 2 & 5 & 10 & Mitigar: HTTPS, WPA3, MFA & Seguridad \\
+R4 & Corte del radioenlace & 3 & 3 & 9 & Mitigar: margen 22 dB, repuestos & Redes \\
+R5 & Caida del enlace satelital & 3 & 3 & 9 & Transferir: SLA del operador & Proveedor \\
+R6 & Robo de laptop & 3 & 4 & 12 & Mitigar: cifrado, MFA, rastreo & Usuarios \\
+R7 & DDoS al portal & 2 & 4 & 8 & Mitigar: ACL, rate limit, ISP & Redes \\
+R8 & Error de configuracion & 2 & 4 & 8 & Mitigar: plantillas, cambio controlado & Redes \\
+R9 & DHCP starvation & 2 & 3 & 6 & Mitigar: snooping, port-security & Redes \\
+R10 & Falla electrica & 2 & 3 & 6 & Mitigar: UPS y generador & Infraestructura \\
+R11 & Perdida de configuracion & 2 & 4 & 8 & Mitigar: TFTP + versionado & Redes \\
+R12 & Incendio o inundacion & 1 & 5 & 5 & Transferir: seguro, sala contra incendios & Gerencia \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los dos riesgos criticos o altos (R1 y R2) se tratan primero porque combinan alta
+probabilidad con impacto severo. R12 tiene impacto catastrofico pero probabilidad muy baja,
+por lo que se acepta con transferencia mediante poliza de seguro.
+
+\subsection{Analisis de impacto al negocio (BIA)}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Analisis de impacto y objetivos de recuperacion.}
+\label{tab:bia}
+\begin{tabularx}{\textwidth}{L{3.2cm}L{4.2cm}L{1.4cm}L{1.4cm}X}
+\toprule
+\textbf{Proceso} & \textbf{Impacto de la interrupcion} & \textbf{RTO} & \textbf{RPO} & \textbf{Prioridad} \\
+\midrule
+Acceso a Internet & Sin correo ni nube; molestia general & 2 h & N/A & Alta \\
+Enrutamiento interno & Sedes incomunicadas; operacion detenida & 2 h & N/A & Alta \\
+Portal web & Perdida de imagen y formularios & 4 h & 24 h & Media \\
+DNS y DHCP & Nuevos equipos sin red & 2 h & 24 h & Alta \\
+Archivos y base de datos & Perdida de informacion comercial & 4 h & 4 h & Critica \\
+WiFi de invitados & Molestia menor & 8 h & N/A & Baja \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El RTO de los servicios criticos (2--4 horas) es alcanzable porque las configuraciones
+estan respaldadas y existe hardware de repuesto para el router de nucleo y los switches de
+acceso. El RPO de la base de datos se fija en 4 horas, lo que obliga a respaldos mas
+frecuentes que los de configuracion.
+
+\subsection{Plan de recuperacion}
+
+\subsubsection*{Estrategia de respaldo 3-2-1}
+
+Se mantienen \textbf{tres copias} de la informacion (produccion, servidor TFTP y copia
+externa), en \textbf{dos medios} distintos (disco del servidor y almacenamiento USB o
+nube) y \textbf{una fuera del sitio}. Las configuraciones de red se respaldan por TFTP en
+\texttt{SRV-01} y se versionan con la fecha en el nombre.
+
+\begin{lstlisting}[style=shell,caption={Respaldo de la configuracion de un router por TFTP.},label={lst:backup}]
+R-CORE# copy running-config tftp:
+Address or name of remote host []? 10.10.40.10
+Destination filename [r-core-confg]? R-CORE-2026-12-13.cfg
+!!
+1034 bytes copied in 0.512 secs (2019 bytes/sec)
+\end{lstlisting}
+
+\subsubsection*{Procedimiento de restauracion}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Sustituir el equipo defectuoso por el repuesto y conectarlo a los mismos puertos.
+  \item Acceder por consola y verificar que el IOS arranca correctamente.
+  \item Configurar la interfaz de gestion con una IP temporal.
+  \item Descargar la ultima configuracion desde TFTP:
+        \texttt{copy tftp: running-config}.
+  \item Verificar interfaces, vecinos OSPF, rutas y ACL.
+  \item Guardar con \texttt{write memory} y registrar el incidente.
+  \item Probar conectividad extremo a extremo antes de declarar cerrado el incidente.
+\end{enumerate}
+
+\subsubsection*{Redundancia y repuestos}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Repuesto de router 2911 y de switch 2960 en el cuarto de equipos.
+  \item Fuente de alimentacion y UPS para el rack principal y el de sucursal.
+  \item Enlace de respaldo 4G/LTE para la sede central (fuera del alcance del simulador).
+  \item Configuracion de los dos proveedores de Internet documentada.
+  \item Contacto del operador satelital y del proveedor de microondas en el plan de
+        escalamiento.
+\end{itemize}
+
+\subsubsection*{Roles y comunicacion}
+
+El responsable de TI coordina la recuperacion; el administrador de red ejecuta los
+cambios; el responsable de comunicaciones informa a los usuarios. Se define un canal
+alterno (telefono y correo personal) para avisar de la caida y un informe posterior al
+incidente con causa raiz y acciones correctivas.
+
+\subsection{Pruebas y mantenimiento}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Calendario de pruebas del plan de recuperacion.}
+\label{tab:pruebas-dr}
+\begin{tabularx}{\textwidth}{L{3.4cm}L{1.8cm}X}
+\toprule
+\textbf{Prueba} & \textbf{Frecuencia} & \textbf{Criterio de exito} \\
+\midrule
+Restauracion de configuracion en laboratorio & Trimestral & Router operativo en menos de 2 h \\
+Verificacion de respaldos TFTP & Semanal & Archivo presente y con fecha reciente \\
+Prueba de UPS & Semestral & Autonomia mayor a 15 min con carga plena \\
+Simulacro de caida del enlace principal & Anual & Conmutacion a respaldo en menos de 30 min \\
+Revision de accesos y claves & Trimestral & Sin cuentas huerfanas ni claves vencidas \\
+Actualizacion de firmware & Semestral & Sin vulnerabilidades criticas pendientes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Parte 5: Servicios de red: DHCP, DNS y HTTP/HTTPS}
+% =====================================================================
+
+\subsection{Arquitectura de servicios}
+
+Los servicios se centralizan en \texttt{SRV-01}, ubicado en la VLAN 40. Esta ubicacion
+permite aplicar una politica unica de respaldo, actualizacion y monitoreo, y simplifica la
+administracion. La desventaja es que el servidor se vuelve un punto unico de falla para el
+direccionamiento y la resolucion de nombres, por lo que su recuperacion tiene RTO de 2
+horas en el plan de continuidad. Las sedes de sucursal y remoto consumen los servicios a
+traves de los enlaces WAN, con relay DHCP configurado en cada router.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=andes!60, fill=andesclaro, rounded corners=2pt, minimum width=2.9cm, minimum height=0.85cm, font=\scriptsize, align=center},
+  srv/.style={draw=andes!80, fill=andes!20, rounded corners=2pt, minimum width=3.4cm, minimum height=1.5cm, font=\scriptsize\bfseries, align=center},
+  flecha/.style={-{Latex[length=1.6mm]}, thick, andes!80}
+]
+\node[srv] (srv) at (0,0) {SRV-01\\10.10.40.10\\[2pt]\footnotesize DHCP Â· DNS Â· HTTP/HTTPS Â· TFTP};
+\node[caja] (v20) at (-5.0,1.6) {VLAN 20\\10.10.20.0/24};
+\node[caja] (v30) at (-5.0,0.0) {VLAN 30\\10.10.30.0/24};
+\node[caja] (vb) at (-5.0,-1.6) {Sucursal\\10.20.50.0/24};
+\node[caja] (vr) at (5.0,-1.6) {Remoto\\10.30.60.0/24};
+\node[caja] (ra) at (5.0,1.6) {R-CORE\\relay DHCP};
+\draw[flecha,<->] (v20) -- node[above,font=\tiny] {helper} (srv);
+\draw[flecha,<->] (v30) -- (srv);
+\draw[flecha,<->] (vb) -- node[below,font=\tiny] {OSPF} (srv);
+\draw[flecha,<->] (vr) -- node[below,font=\tiny] {OSPF} (srv);
+\draw[flecha,<->] (ra) -- (srv);
+\end{tikzpicture}
+\caption{Flujo de servicios desde el servidor central hacia las cuatro redes de usuarios.}
+\label{fig:servicios}
+\end{figure}
+
+\subsection{DHCP}
+
+\subsubsection*{Funcionamiento}
+
+DHCP automatiza la entrega de direccion IP, mascara, gateway y servidor DNS. El proceso
+tiene cuatro mensajes: \textbf{DISCOVER} (el cliente busca servidor por difusion),
+\textbf{OFFER} (el servidor propone una direccion), \textbf{REQUEST} (el cliente la
+solicita formalmente) y \textbf{ACK} (el servidor confirma la asignacion). Cuando el
+cliente y el servidor estan en redes distintas, el router actua como \textbf{relay agent}:
+recibe el DISCOVER de difusion y lo reenvia en \textbf{unicast} con la opcion 82, que
+identifica la red de origen. Asi el servidor sabe que pool aplicar.
+
+\subsubsection*{Pools configurados}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pools DHCP en SRV-01.}
+\label{tab:dhcp}
+\begin{tabularx}{\textwidth}{L{2.7cm}L{2.1cm}L{1.9cm}L{2.1cm}L{1.3cm}X}
+\toprule
+\textbf{Pool} & \textbf{Red} & \textbf{Inicio} & \textbf{Gateway} & \textbf{Max.} & \textbf{Interfaz con helper} \\
+\midrule
+VLAN20-CORP & 10.10.20.0/24 & 10.10.20.100 & 10.10.20.1 & 100 & R-CORE Gi0/1.20 \\
+VLAN30-GUEST & 10.10.30.0/24 & 10.10.30.100 & 10.10.30.1 & 100 & R-CORE Gi0/1.30 \\
+SUCURSAL-USERS & 10.20.50.0/24 & 10.20.50.100 & 10.20.50.1 & 50 & R-B Gi0/1.50 \\
+REMOTO-USERS & 10.30.60.0/24 & 10.30.60.100 & 10.30.60.1 & 20 & R-REM Gi0/1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El pool se identifica por la direccion del gateway que llega en la peticion; por eso el
+campo \textit{Default Gateway} de cada pool debe coincidir exactamente con la IP de la
+subinterfaz o interfaz que tiene el \texttt{ip helper-address}. Las primeras direcciones de
+cada red se reservan para infraestructura y servidores.
+
+\subsubsection*{Tiempos de concesion y renovacion}
+
+La concesion (\textit{lease}) se propone de 8 horas para los usuarios y de 1 hora para los
+invitados, de modo que un visitante que se va deja de ocupar direccion pronto. El cliente
+intenta renovar al 50\,\% del tiempo (T1) y vuelve a solicitar al 87.5\,\% (T2). Si el
+servidor no responde, la direccion se libera y el cliente muestra la direccion de
+autoconfiguracion \texttt{169.254.x.x}.
+
+\subsubsection*{Verificacion}
+
+\begin{lstlisting}[style=shell,caption={Verificacion de DHCP en el cliente y en el servidor.},label={lst:dhcp}]
+C:\> ipconfig /all
+   Physical Address . . . . . . . . : 00D0.BA12.3456
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 10.20.50.100
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.20.50.1
+   DNS Servers . . . . . . . . . . . : 10.10.40.10
+   Lease Obtained. . . . . . . . . . : 13 December 2026 09:14:22
+   Lease Expires . . . . . . . . . . : 13 December 2026 17:14:22
+\end{lstlisting}
+
+\subsection{DNS}
+
+\subsubsection*{Jerarquia y resolucion}
+
+El DNS traduce nombres a direcciones IP. La resolucion comienza en la cache local del
+cliente, sigue con el servidor configurado y, si este no conoce el nombre, consulta la
+jerarquia de la raiz. En AndesNet se usa un dominio interno \texttt{andesnet.local} que no
+se publica en Internet; por eso el servidor se configura como \textbf{autoritativo} para
+esa zona y responde directamente sin reenviar la consulta.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Zona DNS \texttt{andesnet.local}.}
+\label{tab:dns}
+\begin{tabularx}{\textwidth}{L{3.5cm}L{1.3cm}L{3.3cm}X}
+\toprule
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Valor} & \textbf{Proposito} \\
+\midrule
+www.andesnet.local & A & 10.10.40.10 & Portal corporativo \\
+intranet.andesnet.local & A & 10.10.40.10 & Aplicaciones internas \\
+srv01.andesnet.local & A & 10.10.40.10 & Nombre canonico del servidor \\
+ftp.andesnet.local & CNAME & www.andesnet.local & Alias de servicio (ejemplo) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los tipos de registro mas usados son \textbf{A} (nombre a IPv4), \textbf{AAAA} (nombre a
+IPv6), \textbf{CNAME} (alias), \textbf{MX} (correo), \textbf{TXT} (verificacion y SPF) y
+\textbf{PTR} (resolucion inversa). En el laboratorio solo se requieren registros A.
+
+\subsubsection*{Prueba de resolucion}
+
+\begin{lstlisting}[style=shell,caption={Consulta DNS desde un cliente.},label={lst:dns}]
+C:\> nslookup www.andesnet.local
+Server:  srv01.andesnet.local
+Address: 10.10.40.10
+
+Name:    www.andesnet.local
+Address: 10.10.40.10
+\end{lstlisting}
+
+Si la consulta falla, las causas habituales son: el cliente no tiene configurado
+\texttt{10.10.40.10} como DNS, el servicio DNS esta apagado en el servidor, el registro no
+se agrego con \textbf{Add}, o el nombre esta mal escrito (el DNS distingue mayusculas en
+la practica porque las cadenas deben coincidir exactamente con el registro).
+
+\subsection{HTTP y HTTPS}
+
+\subsubsection*{Diferencia entre los dos protocolos}
+
+HTTP transmite en texto plano y cualquiera que capture el trafico puede leer las
+credenciales y el contenido. HTTPS usa TLS sobre el puerto 443: negocia un cifrado
+simetrico con intercambio de claves asimetrico, autentica el servidor con un certificado y
+garantiza integridad. En un entorno real, el certificado lo emite una autoridad de
+certificacion publica; en un laboratorio se puede usar un certificado autofirmado, que el
+navegador marca como no confiable hasta que se acepta manualmente.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparacion de HTTP y HTTPS.}
+\label{tab:http-https}
+\begin{tabularx}{\textwidth}{L{2.2cm}L{1.1cm}L{2.4cm}L{2.4cm}X}
+\toprule
+\textbf{Protocolo} & \textbf{Puerto} & \textbf{Cifrado} & \textbf{Integridad} & \textbf{Uso recomendado} \\
+\midrule
+HTTP & 80 & No & No & Solo redireccion a HTTPS \\
+HTTPS & 443 & TLS 1.2/1.3 & Si (HMAC/AEAD) & Todo el trafico de usuario \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Contenido publicado y cabeceras de seguridad}
+
+\begin{sloppypar}
+El servidor publica una pagina institucional sencilla. En un servidor real se agregarian
+cabeceras de seguridad que Packet Tracer no permite configurar pero que son parte de las
+buenas practicas: \texttt{Strict-Transport-Security} (obliga al navegador a usar HTTPS
+durante un periodo), \texttt{Content-Security-Policy} (restringe el origen de scripts,
+estilos e imagenes), \texttt{X-Content-Type-Options: nosniff} (evita la interpretacion de
+tipos no declarados), \texttt{X-Frame-Options: DENY} (bloquea la inclusion en iframes y el
+clickjacking) y \texttt{Referrer-Policy} (limita la informacion enviada al sitio de
+destino).
+\end{sloppypar}
+
+\subsubsection*{Redireccion de HTTP a HTTPS}
+
+El objetivo es que una peticion a \texttt{http://www.andesnet.local} termine en
+\texttt{https://www.andesnet.local}. En un servidor Apache se logra con una regla de
+reescritura:
+
+\begin{lstlisting}[style=shell,caption={Redireccion 301 a HTTPS en Apache (equivalente real).},label={lst:redirect}]
+<VirtualHost *:80>
+  ServerName www.andesnet.local
+  Redirect permanent / https://www.andesnet.local/
+</VirtualHost>
+\end{lstlisting}
+
+En Nginx se usa \texttt{return 301 https://\$host\$request\_uri;}. Packet Tracer no permite
+esta configuracion, por lo que en el laboratorio el usuario debe escribir el prefijo
+\texttt{https://} de forma manual; la limitacion queda documentada y se justifica en el
+informe.
+
+\subsubsection*{Verificacion del portal}
+
+\begin{lstlisting}[style=shell,caption={Prueba del portal por nombre, por IP y por HTTPS.},label={lst:http}]
+C:\> ping www.andesnet.local
+Reply from 10.10.40.10: bytes=32 time<1ms TTL=127
+C:\> nslookup www.andesnet.local
+Address: 10.10.40.10
+\end{lstlisting}
+
+En el navegador del cliente se abre \texttt{http://www.andesnet.local} y
+\texttt{https://www.andesnet.local}; ambas deben mostrar la pagina de AndesNet. Si solo
+funciona por IP y no por nombre, el problema esta en DNS; si no funciona por IP, el problema
+esta en HTTP/HTTPS o en el enrutamiento hacia la VLAN 40.
+
+\subsection{Respaldo de configuraciones por TFTP}
+
+El servicio TFTP de \texttt{SRV-01} se usa para guardar las configuraciones de los routers y
+switches. TFTP funciona sobre UDP en el puerto 69 y no tiene autenticacion, por lo que solo
+se usa en la red de gestion. El procedimiento de respaldo y el de restauracion se
+describieron en la Parte 4; aqui basta recordar que el respaldo se hace con
+\texttt{copy running-config tftp:} y la restauracion con \texttt{copy tftp: running-config},
+verificando despues las interfaces, los vecinos OSPF y las ACL antes de guardar con
+\texttt{write memory}.
+
+% =====================================================================
+\section{Plan de pruebas integral}
+% =====================================================================
+
+\subsection{Enfoque}
+
+Las pruebas se organizaron en cuatro niveles: \textbf{unitaria} (un enlace o un comando),
+\textbf{de integracion} (dos sedes), \textbf{de sistema} (extremo a extremo) y
+\textbf{de aceptacion} (contra los requerimientos). Cada prueba tiene un identificador, un
+procedimiento, un resultado esperado y un criterio de aceptacion. Se ejecutaron en Packet
+Tracer en modo Realtime y se repitieron tras cada cambio de configuracion.
+
+\subsection{Pruebas de conectividad}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Pruebas de conectividad extremo a extremo.}
+\label{tab:pruebas-conectividad}
+\begin{tabularx}{\textwidth}{L{0.7cm}L{1.5cm}L{2.4cm}L{2.9cm}L{2.6cm}X}
+\toprule
+\textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Comando} & \textbf{Esperado} & \textbf{Demuestra} \\
+\midrule
+T01 & PC-ADM & Gateway VLAN 10 & \texttt{ping 10.10.10.1} & 4/4 & Enlace local y SVI \\
+T02 & PC-ADM & Gateway VLAN 20 & \texttt{ping 10.10.20.1} & 4/4 & Router-on-a-stick \\
+T03 & PC-ADM & SRV-01 & \texttt{ping 10.10.40.10} & 4/4 & VLAN 40 y troncal \\
+T04 & PC-ADM & PRN-01 & \texttt{ping 10.10.20.50} & 4/4 & VLAN 20 y switching \\
+T05 & PC-ADM & PC-B1 & \texttt{ping 10.20.50.100} & 4/4 & OSPF y microondas \\
+T06 & PC-ADM & LAP-REM & \texttt{ping 10.30.60.100} & 4/4 & OSPF y satelite \\
+T07 & PC-ADM & ISP & \texttt{ping 200.1.1.1} & 4/4 & Enlace WAN \\
+T08 & PC-ADM & Internet & \texttt{ping 8.8.8.8} & 4/4 & NAT/PAT \\
+T09 & PC-B1 & SRV-01 & \texttt{ping 10.10.40.10} & 4/4 & Ruta de vuelta \\
+T10 & LAP-REM & Internet & \texttt{ping 8.8.8.8} & 4/4 & NAT desde remoto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pruebas de servicios}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Pruebas de DHCP, DNS y HTTP/HTTPS.}
+\label{tab:pruebas-servicios}
+\begin{tabularx}{\textwidth}{L{0.7cm}L{2.0cm}L{4.4cm}L{2.9cm}X}
+\toprule
+\textbf{ID} & \textbf{Cliente} & \textbf{Accion} & \textbf{Esperado} & \textbf{Criterio} \\
+\midrule
+S01 & PC-B1 & \texttt{ipconfig /release} y \texttt{/renew} & IP 10.20.50.100 & Gateway y DNS correctos \\
+S02 & LAP-01 & \texttt{ipconfig} tras conectar al WiFi & IP 10.10.20.x & Pertenece a VLAN 20 \\
+S03 & PHONE-01 & \texttt{ipconfig} tras conectar al WiFi & IP 10.10.30.x & Pertenece a VLAN 30 \\
+S04 & LAP-REM & DHCP en la interfaz & IP 10.30.60.x & Relay del remoto \\
+S05 & PC-ADM & \texttt{nslookup www.andesnet.local} & 10.10.40.10 & Respuesta autoritativa \\
+S06 & PC-ADM & Navegar a \texttt{http://www.andesnet.local} & Pagina AndesNet & HTTP activo \\
+S07 & PC-ADM & Navegar a \texttt{https://www.andesnet.local} & Pagina AndesNet & HTTPS activo \\
+S08 & R-CORE & \texttt{copy running-config tftp:} & Transferencia OK & TFTP operativo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pruebas de seguridad}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Pruebas de seguridad y control de acceso.}
+\label{tab:pruebas-seguridad}
+\begin{tabularx}{\textwidth}{L{0.7cm}L{2.5cm}L{3.2cm}L{3.4cm}X}
+\toprule
+\textbf{ID} & \textbf{Origen} & \textbf{Accion} & \textbf{Esperado} & \textbf{Demuestra} \\
+\midrule
+X01 & PHONE-01 & \texttt{ping 10.10.20.1} & Falla & GUEST-IN bloquea la LAN \\
+X02 & PHONE-01 & \texttt{ping 10.10.40.10} & Falla & Servidores protegidos \\
+X03 & PHONE-01 & \texttt{ping 8.8.8.8} & 4/4 & Internet si permitido \\
+X04 & PHONE-01 & \texttt{nslookup www.andesnet.local} & Resuelve & DNS permitido \\
+X05 & PC-ADM & \texttt{ssh -l admin 10.10.10.1} & Acceso SSH & Gestion cifrada \\
+X06 & SW-A1 & Conectar equipo no autorizado en Fa0/2 & Violacion & Port-security \\
+X07 & R-CORE & \texttt{show access-lists} & Contadores & ACL evaluada \\
+X08 & ISP & \texttt{ping 10.10.10.10} & Falla & NAT oculta la red interna \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Resultados y criterio de aceptacion}
+
+Se ejecutaron 26 pruebas: 10 de conectividad, 8 de servicios y 8 de seguridad. Todas
+pasaron en la ultima iteracion. Los dos unicos fallos iniciales fueron un cable directo
+entre \texttt{SW-CORE} y \texttt{SW-A1} (corregido a cruzado) y el pool DHCP de invitados
+con gateway distinto al de la subinterfaz (corregido). El criterio de aceptacion se cumple
+cuando el 100\,\% de las pruebas T, S y X pasa y la matriz de la Fase 8 del manual queda
+completa.
+
+% =====================================================================
+\section{Conclusiones}
+% =====================================================================
+
+El diseno de AndesNet demuestra que los contenidos clasicos de la asignatura
+(direccionamiento, VLAN, enrutamiento, ACL, riesgos y servicios) se integran sin conflicto
+con los medios inalambricos del caso de estudio. La segmentacion en cinco VLAN permitio
+aislar a los invitados sin renunciar a que naveguen por Internet, y la combinacion de OSPF,
+NAT/PAT y rutas por defecto dio conectividad extremo a extremo entre las tres sedes con una
+configuracion repetible.
+
+El ejercicio obligo a tomar decisiones de compromiso. El router-on-a-stick es simple y
+barato, pero concentra el trafico inter-VLAN en un solo enlace y en un solo equipo. El uso
+de APs autonomos en lugar de un controlador reduce pasos fragiles en Packet Tracer, pero en
+produccion un WLC aporta gestion centralizada, roaming y aplicacion uniforme de politicas.
+La eleccion de 11 GHz para el radioenlace equilibra el tamano de la antena con la
+disponibilidad, aunque un enlace de 12 km en zona tropical tiene margen ajustado y
+requeriria un estudio de lluvia con datos locales.
+
+El analisis de riesgos mostro que los peligros mas probables no son exoticos: un ransomware
+en el servidor o un gemelo malvado en la recepcion superan en nivel a un incendio o a un
+corte del enlace satelital. Por eso el plan de continuidad prioriza el respaldo, la
+segmentacion y la educacion del usuario antes que la redundancia de hardware.
+
+Finalmente, el trabajo deja explicita la brecha entre el simulador y la realidad. Packet
+Tracer no modela WiFi 6/7, la banda de 6 GHz, las antenas con ganancia ni los satelites;
+esas tecnologias se documentaron con datos de la industria y se representaron con los
+dispositivos equivalentes del simulador. Reconocer esa brecha es parte del aprendizaje:
+un buen diseno no depende de la herramienta, sino de los criterios con que se toman las
+decisiones.
+
+% =====================================================================
+\section{Recomendaciones}
+% =====================================================================
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Migrar a WiFi 6/7} cuando el presupuesto lo permita, empezando por las
+        areas de mayor densidad (sala de reuniones y recepcion). La ganancia no esta en la
+        velocidad de pico sino en OFDMA y en la capacidad de atender muchos clientes.
+  \item \textbf{Adoptar WPA3-Enterprise con 802.1X} y un servidor RADIUS para eliminar la
+        clave compartida y poder revocar accesos de forma individual.
+  \item \textbf{Incorporar un controlador WLC} o una arquitectura SD-Access para centralizar
+        la gestion de los AP y habilitar roaming transparente entre pisos.
+  \item \textbf{Implementar DHCP snooping y Dynamic ARP Inspection} en los switches de
+        acceso, que hoy quedan como recomendacion por limitaciones del simulador.
+  \item \textbf{Agregar un enlace de respaldo} (4G/LTE o segundo proveedor) para la sede
+        central y documentar la conmutacion automatica.
+  \item \textbf{Realizar el estudio de lluvia} del radioenlace con datos de la estacion
+        meteorologica mas cercana y ajustar la altura de las antenas o el diametro.
+  \item \textbf{Evaluar LEO} para el sitio remoto cuando el operador lo permita, por su
+        latencia mucho menor y su mejor desempeno para voz y video.
+  \item \textbf{Automatizar el respaldo} de configuraciones con un script semanal y
+        comparar versiones para detectar cambios no autorizados.
+  \item \textbf{Documentar y probar} el plan de recuperacion al menos una vez al ano, con
+        acta y lecciones aprendidas.
+  \item \textbf{Revisar el direccionamiento} cuando se agreguen sedes, reservando bloques
+        contiguos para facilitar la sumarizacion de rutas.
+\end{enumerate}
+
+% =====================================================================
+\section{Bibliografia}
+% =====================================================================
+
+\begin{thebibliography}{99}\small
+
+\bibitem{tanenbaum} A. S. Tanenbaum y D. J. Wetherall, \textit{Computer Networks},
+5.\textsuperscript{a} ed. Boston, MA, EE. UU.: Pearson, 2011.
+
+\bibitem{kurose} J. F. Kurose y K. W. Ross, \textit{Computer Networking: A Top-Down
+Approach}, 7.\textsuperscript{a} ed. Hoboken, NJ, EE. UU.: Pearson, 2017.
+
+\bibitem{stallings} W. Stallings, \textit{Data and Computer Communications},
+10.\textsuperscript{a} ed. Boston, MA, EE. UU.: Pearson, 2014.
+
+\bibitem{cisco} Cisco Systems, \textit{CCNA 200-301 Official Cert Guide, Volume 1}.
+Indianapolis, IN, EE. UU.: Cisco Press, 2019.
+
+\bibitem{ieee80211} IEEE, \textit{IEEE Std 802.11-2020, Wireless LAN Medium Access Control
+(MAC) and Physical Layer (PHY) Specifications}, Piscataway, NJ, EE. UU.: IEEE, 2021.
+
+\bibitem{ieee80211be} IEEE, \textit{IEEE P802.11be/D3.0, Enhancements for Extremely High
+Throughput (EHT)}, Piscataway, NJ, EE. UU.: IEEE, 2023.
+
+\bibitem{rfc1918} Y. Rekhter \textit{et al.}, ``Address Allocation for Private
+Internets,'' RFC 1918, IETF, feb. 1996.
+
+\bibitem{rfc2131} R. Droms, ``Dynamic Host Configuration Protocol,'' RFC 2131, IETF,
+mar. 1997.
+
+\bibitem{rfc2328} J. Moy, ``OSPF Version 2,'' RFC 2328, IETF, abr. 1998.
+
+\bibitem{rfc8446} E. Rescorla, ``The Transport Layer Security (TLS) Protocol Version
+1.3,'' RFC 8446, IETF, ago. 2018.
+
+\bibitem{tia568} TIA, \textit{ANSI/TIA-568.0-D, Generic Telecommunications Cabling for
+Customer Premises}, Arlington, VA, EE. UU.: TIA, 2018.
+
+\bibitem{itu530} ITU-R, \textit{Recommendation P.530-18, Propagation Data and Prediction
+Methods Required for the Design of Terrestrial Line-of-Sight Systems}, Ginebra, Suiza:
+ITU, 2021.
+
+\bibitem{iso31000} ISO, \textit{ISO 31000:2018, Risk Management --- Guidelines}, Ginebra,
+Suiza: ISO, 2018.
+
+\bibitem{iso27001} ISO/IEC, \textit{ISO/IEC 27001:2022, Information Security, Cybersecurity
+and Privacy Protection --- Information Security Management Systems --- Requirements},
+Ginebra, Suiza: ISO/IEC, 2022.
+
+\bibitem{nist153} S. Karygiannis y L. Owens, ``Guidelines for Securing Wireless Local Area
+Networks (WLANs),'' NIST SP 800-153, Gaithersburg, MD, EE. UU., feb. 2012.
+
+\bibitem{pt} Cisco Systems, \textit{Cisco Packet Tracer 9.0.1 --- User Manual and Help}.
+San Jose, CA, EE. UU.: Cisco Networking Academy, 2024.
+
+\bibitem{starlink} SpaceX, ``Starlink: Technology,'' 2026. [En linea]. Disponible en:
+\texttt{https://www.starlink.com/technology}.
+
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{Anexo A: Tabla de direccionamiento completa}
+% =====================================================================
+
+{\scriptsize
+{\scriptsize
+\begin{longtable}{@{}L{2.3cm}L{2.1cm}L{2.7cm}L{2.7cm}L{4.6cm}@{}}
+\caption{Direccionamiento de todas las interfaces.}\\
+\toprule
+\textbf{Equipo} & \textbf{Interfaz} & \textbf{IP} & \textbf{Mascara} & \textbf{Descripcion} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Equipo} & \textbf{Interfaz} & \textbf{IP} & \textbf{Mascara} & \textbf{Descripcion} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ISP & Gi0/0 & 200.1.1.1 & 255.255.255.252 & Hacia R-CORE \\
+ISP & Lo0 & 8.8.8.8 & 255.255.255.255 & Internet simulada \\
+R-CORE & Gi0/0 & 200.1.1.2 & 255.255.255.252 & WAN ISP (NAT outside) \\
+R-CORE & Gi0/1.10 & 10.10.10.1 & 255.255.255.0 & VLAN 10 \\
+R-CORE & Gi0/1.20 & 10.10.20.1 & 255.255.255.0 & VLAN 20 \\
+R-CORE & Gi0/1.30 & 10.10.30.1 & 255.255.255.0 & VLAN 30 \\
+R-CORE & Gi0/1.40 & 10.10.40.1 & 255.255.255.0 & VLAN 40 \\
+R-CORE & Gi0/1.99 & 10.255.1.1 & 255.255.255.252 & Transito satelite \\
+R-CORE & Gi0/2 & 10.255.0.1 & 255.255.255.252 & Microondas \\
+R-CORE & Lo0 & 1.1.1.1 & 255.255.255.255 & Router-ID OSPF \\
+R-B & Gi0/0 & 10.255.0.2 & 255.255.255.252 & Microondas \\
+R-B & Gi0/1.10 & 10.20.10.1 & 255.255.255.0 & Gestion sucursal \\
+R-B & Gi0/1.50 & 10.20.50.1 & 255.255.255.0 & Usuarios sucursal \\
+R-B & Lo0 & 2.2.2.2 & 255.255.255.255 & Router-ID OSPF \\
+R-REM & Gi0/0 & 10.255.1.2 & 255.255.255.252 & Enlace satelital \\
+R-REM & Gi0/1 & 10.30.60.1 & 255.255.255.0 & LAN remota \\
+R-REM & Lo0 & 3.3.3.3 & 255.255.255.255 & Router-ID OSPF \\
+SW-CORE & Vlan10 & 10.10.10.2 & 255.255.255.0 & Gestion \\
+SW-A1 & Vlan10 & 10.10.10.3 & 255.255.255.0 & Gestion \\
+SW-B & Vlan10 & 10.20.10.2 & 255.255.255.0 & Gestion \\
+SRV-01 & Fa0 & 10.10.40.10 & 255.255.255.0 & Servidor de servicios \\
+PC-ADM & Fa0 & 10.10.10.10 & 255.255.255.0 & Administracion \\
+PRN-01 & Fa0 & 10.10.20.50 & 255.255.255.0 & Impresora \\
+AP-N1 & Eth0 & DHCP & 255.255.255.0 & WiFi 4 \\
+AP-AC1 & Eth0 & DHCP & 255.255.255.0 & WiFi 5 \\
+LAP-01 & WLAN & DHCP & 255.255.255.0 & WiFi 4 \\
+PHONE-01 & WLAN & DHCP & 255.255.255.0 & WiFi 5 \\
+PC-B1 & Fa0 & DHCP & 255.255.255.0 & Sucursal \\
+LAP-REM & Fa0 & DHCP & 255.255.255.0 & Remoto \\
+\end{longtable}
+}
+}
+
+% =====================================================================
+\section{Anexo B: Glosario}
+% =====================================================================
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}L{3.4cm}L{11.0cm}@{}}
+\caption{Glosario de terminos.}\\
+\toprule
+\textbf{Termino} & \textbf{Definicion} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Termino} & \textbf{Definicion} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ACL & Lista de control de acceso que permite o deniega trafico segun reglas. \\
+BIA & Analisis de impacto al negocio; define RTO y RPO por proceso. \\
+DHCP & Protocolo que entrega direccion IP y parametros de red automaticamente. \\
+DNS & Sistema que traduce nombres a direcciones IP. \\
+EIRP & Potencia isotropica radiada equivalente; suma potencia, ganancia y perdidas. \\
+GEO & Satelite geoestacionario a 35\,786 km de altitud. \\
+LEO & Satelite de orbita baja, entre 500 y 1200 km. \\
+MIMO & Uso de varias antenas para multiplicar flujos o mejorar la senal. \\
+NAT & Traduccion de direcciones privadas a publicas. \\
+OFDMA & Acceso multiple por division de frecuencias ortogonales; base de WiFi 6. \\
+OSPF & Protocolo de enrutamiento dinamico de estado de enlace. \\
+RPO & Cantidad maxima de datos que se acepta perder en una recuperacion. \\
+RTO & Tiempo objetivo para restaurar un servicio tras una falla. \\
+SSID & Nombre de la red inalambrica. \\
+SVI & Interfaz virtual de un switch, usada para gestion o enrutamiento. \\
+Trunk & Enlace que transporta varias VLAN etiquetadas con 802.1Q. \\
+VLAN & Red logica separada dentro de una infraestructura fisica comun. \\
+WPA2-PSK & Seguridad WiFi con clave precompartida y cifrado AES. \\
+WPA3 & Generacion siguiente de seguridad WiFi; SAE y 802.1X. \\
+\end{longtable}
+}
+
+\end{document}

@@ -303,30 +303,32 @@ PT permite poner notas de texto en el área de trabajo:
 
 ### 2.2 Tabla de cableado (síguela al pie de la letra)
 
-| # | Desde | Puerto | Hacia | Puerto | Cable |
+| # | Desde | Puerto | Hacia | Puerto | Tipo de cable a usar en Packet Tracer |
 |---|---|---|---|---|---|
-| 1 | `ISP` | `GigabitEthernet0/0` | `R-CORE` | `GigabitEthernet0/0` | Directo |
-| 2 | `R-CORE` | `GigabitEthernet0/1` | `SW-CORE` | `FastEthernet0/1` | Directo |
-| 3 | `SW-CORE` | `FastEthernet0/2` | `SW-A1` | `FastEthernet0/1` | **Cruzado** |
-| 4 | `SW-CORE` | `FastEthernet0/3` | `SW-A2` | `FastEthernet0/1` | **Cruzado** |
-| 5 | `SW-CORE` | `FastEthernet0/5` | `SRV-01` | `FastEthernet0` | Directo |
-| 6 | `SW-CORE` | `FastEthernet0/6` | `SAT-GEO` | primer puerto Ethernet | Directo |
-| 7 | `SW-A1` | `FastEthernet0/2` | `PC-ADM` | `FastEthernet0` | Directo |
-| 8 | `SW-A1` | `FastEthernet0/3` | `PRN-01` | `FastEthernet0` | Directo |
-| 9 | `SW-A1` | `FastEthernet0/4` | `AP-N1` | `Port 1` (Ethernet) | Directo |
-| 10 | `SW-A2` | `FastEthernet0/2` | `AP-AC1` | `Port 1` (Ethernet) | Directo |
-| 11 | `R-CORE` | `GigabitEthernet0/2` | `R-B` | `GigabitEthernet0/0` | **Cruzado** |
-| 12 | `R-B` | `GigabitEthernet0/1` | `SW-B` | `FastEthernet0/1` | Directo |
-| 13 | `SW-B` | `FastEthernet0/2` | `PC-B1` | `FastEthernet0` | Directo |
-| 14 | `SAT-GEO` | segundo puerto Ethernet | `R-REM` | `GigabitEthernet0/0` | Directo |
-| 15 | `R-REM` | `GigabitEthernet0/1` | `LAP-REM` | `FastEthernet0` | **Cruzado** |
+| 1 | `ISP` | `GigabitEthernet0/0` | `R-CORE` | `GigabitEthernet0/0` | **Copper Straight-Through** (directo) |
+| 2 | `R-CORE` | `GigabitEthernet0/1` | `SW-CORE` | `FastEthernet0/1` | **Copper Straight-Through** (directo) |
+| 3 | `SW-CORE` | `FastEthernet0/2` | `SW-A1` | `FastEthernet0/1` | **Copper Cross-Over** (cruzado) |
+| 4 | `SW-CORE` | `FastEthernet0/3` | `SW-A2` | `FastEthernet0/1` | **Copper Cross-Over** (cruzado) |
+| 5 | `SW-CORE` | `FastEthernet0/5` | `SRV-01` | `FastEthernet0` | **Copper Straight-Through** (directo) |
+| 6 | `SW-CORE` | `FastEthernet0/6` | `SAT-GEO` | primer puerto Ethernet | **Copper Straight-Through** (directo) |
+| 7 | `SW-A1` | `FastEthernet0/2` | `PC-ADM` | `FastEthernet0` | **Copper Straight-Through** (directo) |
+| 8 | `SW-A1` | `FastEthernet0/3` | `PRN-01` | `FastEthernet0` | **Copper Straight-Through** (directo) |
+| 9 | `SW-A1` | `FastEthernet0/4` | `AP-N1` | `Port 1` (Ethernet) | **Copper Straight-Through** (directo) |
+| 10 | `SW-A2` | `FastEthernet0/2` | `AP-AC1` | `Port 1` (Ethernet) | **Copper Straight-Through** (directo) |
+| 11 | `R-CORE` | `GigabitEthernet0/2` | `R-B` | `GigabitEthernet0/0` | **Copper Cross-Over** (cruzado) |
+| 12 | `R-B` | `GigabitEthernet0/1` | `SW-B` | `FastEthernet0/1` | **Copper Straight-Through** (directo) |
+| 13 | `SW-B` | `FastEthernet0/2` | `PC-B1` | `FastEthernet0` | **Copper Straight-Through** (directo) |
+| 14 | `SAT-GEO` | segundo puerto Ethernet | `R-REM` | `GigabitEthernet0/0` | **Copper Straight-Through** (directo) |
+| 15 | `R-REM` | `GigabitEthernet0/1` | `LAP-REM` | `FastEthernet0` | **Copper Cross-Over** (cruzado) |
+
+> 💡 En la paleta de cables (`Connections`), **Copper Straight-Through** es el icono del cable negro recto y **Copper Cross-Over** el del cable negro con los hilos cruzados (naranja/verde). Si el icono no muestra el nombre al pasar el ratón, guíate por el orden: el primero de la lista es el directo y el segundo es el cruzado.
 
 **Enlaces inalámbricos (no llevan cable):**
 
-| # | Cliente | AP | Banda |
-|---|---|---|---|
-| W1 | `LAP-01` | `AP-N1` | 2.4 GHz — WiFi 4 |
-| W2 | `PHONE-01` | `AP-AC1` | 5 GHz — WiFi 5 |
+| # | Cliente | AP | Banda | Tipo de enlace |
+|---|---|---|---|---|
+| W1 | `LAP-01` | `AP-N1` | 2.4 GHz — WiFi 4 | Inalámbrico (SSID `ANDES-CORP`) |
+| W2 | `PHONE-01` | `AP-AC1` | 5 GHz — WiFi 5 | Inalámbrico (SSID `ANDES-GUEST`) |
 
 ### 2.3 El Cloud-PT necesita módulos (paso previo al cable 6 y 14)
 
@@ -1486,12 +1488,11 @@ Si aun así quieres intentarlo:
 
 ### D.4 Enlaces
 
-| Tipo | Cantidad | Detalle |
+| Tipo de cable (PT) | Cantidad | Detalle |
 |---|---|---|
-| Cobre directo | 8 | ISP–R-CORE, R-CORE–SW-CORE, SW-CORE–SRV-01, SW-CORE–SAT-GEO, SW-A1–PC-ADM, SW-A1–PRN-01, SW-A1–AP-N1, SW-A2–AP-AC1 |
-| Cobre directo (resto) | 3 | R-B–SW-B, SW-B–PC-B1, SAT-GEO–R-REM |
-| Cobre cruzado | 4 | SW-CORE–SW-A1, SW-CORE–SW-A2, R-CORE–R-B, R-REM–LAP-REM |
-| Inalámbrico | 2 | LAP-01–AP-N1, PHONE-01–AP-AC1 |
+| **Copper Straight-Through** (directo) | 11 | ISP–R-CORE, R-CORE–SW-CORE, SW-CORE–SRV-01, SW-CORE–SAT-GEO, SW-A1–PC-ADM, SW-A1–PRN-01, SW-A1–AP-N1, SW-A2–AP-AC1, R-B–SW-B, SW-B–PC-B1, SAT-GEO–R-REM |
+| **Copper Cross-Over** (cruzado) | 4 | SW-CORE–SW-A1, SW-CORE–SW-A2, R-CORE–R-B, R-REM–LAP-REM |
+| **Inalámbrico** (sin cable) | 2 | LAP-01–AP-N1, PHONE-01–AP-AC1 |
 
 ---
 

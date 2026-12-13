@@ -1,0 +1,34 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Limitaciones del simulador y como se representan en el proyecto.}}{2}{table.caption.7}%
+\contentsline {table}{\numberline {2}{\ignorespaces Requerimientos funcionales y no funcionales.}}{3}{table.caption.8}%
+\contentsline {table}{\numberline {3}{\ignorespaces Medios de transmision y su uso en el proyecto.}}{5}{table.caption.10}%
+\contentsline {table}{\numberline {4}{\ignorespaces Comparacion de las generaciones WiFi.}}{5}{table.caption.11}%
+\contentsline {table}{\numberline {5}{\ignorespaces Plan de radiofrecuencia de la sede central.}}{6}{table.caption.15}%
+\contentsline {table}{\numberline {6}{\ignorespaces Tipos de antena, ganancia tipica y aplicacion.}}{6}{table.caption.16}%
+\contentsline {table}{\numberline {7}{\ignorespaces Presupuesto de enlace del radioenlace Quito--Guayaquil.}}{8}{table.caption.20}%
+\contentsline {table}{\numberline {8}{\ignorespaces Comparacion entre satelites GEO y LEO.}}{8}{table.caption.21}%
+\contentsline {table}{\numberline {9}{\ignorespaces Presupuesto referencial de materiales e instalacion.}}{10}{table.caption.23}%
+\contentsline {table}{\numberline {10}{\ignorespaces Plan de direccionamiento IPv4.}}{11}{table.caption.24}%
+\contentsline {table}{\numberline {11}{\ignorespaces Definicion de VLAN y puertos asociados.}}{11}{table.caption.25}%
+\contentsline {table}{\numberline {12}{\ignorespaces Subinterfaces de R-CORE.}}{12}{table.caption.26}%
+\contentsline {table}{\numberline {13}{\ignorespaces Parametros OSPF por router.}}{13}{table.caption.27}%
+\contentsline {table}{\numberline {14}{\ignorespaces Ejemplos de traduccion NAT observados en la verificacion.}}{14}{table.caption.28}%
+\contentsline {table}{\numberline {15}{\ignorespaces ACL del diseno.}}{14}{table.caption.29}%
+\contentsline {table}{\numberline {16}{\ignorespaces Comandos de verificacion y resultado esperado.}}{15}{table.caption.30}%
+\contentsline {table}{\numberline {17}{\ignorespaces Catalogo de amenazas y controles asociados.}}{16}{table.caption.31}%
+\contentsline {table}{\numberline {18}{\ignorespaces Controles implementados en Packet Tracer y su equivalente real.}}{17}{table.caption.36}%
+\contentsline {table}{\numberline {19}{\ignorespaces Roles, permisos y restricciones.}}{18}{table.caption.37}%
+\contentsline {table}{\numberline {20}{\ignorespaces Lista de verificacion de seguridad.}}{18}{table.caption.39}%
+\contentsline {table}{\numberline {21}{\ignorespaces Escalas de probabilidad, impacto y nivel de riesgo.}}{19}{table.caption.40}%
+\contentsline {table}{\numberline {22}{\ignorespaces Activos de informacion y su criticidad (C: confidencialidad, I: integridad, D: disponibilidad).}}{19}{table.caption.41}%
+\contentsline {table}{\numberline {23}{\ignorespaces Registro de riesgos y tratamiento.}}{20}{table.caption.43}%
+\contentsline {table}{\numberline {24}{\ignorespaces Analisis de impacto y objetivos de recuperacion.}}{21}{table.caption.44}%
+\contentsline {table}{\numberline {25}{\ignorespaces Calendario de pruebas del plan de recuperacion.}}{22}{table.caption.49}%
+\contentsline {table}{\numberline {26}{\ignorespaces Pools DHCP en SRV-01.}}{23}{table.caption.53}%
+\contentsline {table}{\numberline {27}{\ignorespaces Zona DNS \texttt {andesnet.local}.}}{24}{table.caption.57}%
+\contentsline {table}{\numberline {28}{\ignorespaces Comparacion de HTTP y HTTPS.}}{25}{table.caption.60}%
+\contentsline {table}{\numberline {29}{\ignorespaces Pruebas de conectividad extremo a extremo.}}{26}{table.caption.64}%
+\contentsline {table}{\numberline {30}{\ignorespaces Pruebas de DHCP, DNS y HTTP/HTTPS.}}{27}{table.caption.65}%
+\contentsline {table}{\numberline {31}{\ignorespaces Pruebas de seguridad y control de acceso.}}{27}{table.caption.66}%
+\contentsline {table}{\numberline {32}{\ignorespaces Direccionamiento de todas las interfaces.}}{29}{table.32}%
+\contentsline {table}{\numberline {33}{\ignorespaces Glosario de terminos.}}{30}{table.33}%

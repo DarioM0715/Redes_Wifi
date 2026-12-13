@@ -1,0 +1,55 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Resumen}{\es@scroman {i}}{section*.1}%
+\contentsline {section}{\numberline {1}Introduccion}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Contexto y problema}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Objetivos}{1}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Alcance}{1}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Metodologia}{2}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Limitaciones de Packet Tracer 9.0.1}{2}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Parte 1: Topologia, cableado estructurado, materiales y presupuesto}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Requerimientos}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Diseno jerarquico}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Cableado estructurado}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}WiFi 4 a WiFi 7: evolucion, bandas y capacidad}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Antenas}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Radioenlace de microondas}{7}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Satelites GEO y LEO}{8}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Materiales y presupuesto}{9}{subsection.2.8}%
+\contentsline {section}{\numberline {3}Parte 2: Direccionamiento, VLAN, enrutamiento y ACL}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Criterios de direccionamiento}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}VLAN y troncales 802.1Q}{11}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Enrutamiento entre VLAN: router-on-a-stick}{12}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Enrutamiento dinamico con OSPF}{13}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}NAT y PAT}{13}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Listas de control de acceso}{14}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Verificacion de la Parte 2}{15}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Parte 3: Amenazas, controles y politica de acceso}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Modelo de amenazas}{15}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Catalogo de amenazas}{16}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Controles tecnicos}{16}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Politica de acceso}{17}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Lista de verificacion de endurecimiento}{18}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Parte 4: Analisis de riesgos y plan de recuperacion}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Metodologia}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Inventario de activos}{19}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Matriz de riesgos}{20}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Analisis de impacto al negocio (BIA)}{21}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Plan de recuperacion}{21}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Pruebas y mantenimiento}{22}{subsection.5.6}%
+\contentsline {section}{\numberline {6}Parte 5: Servicios de red: DHCP, DNS y HTTP/HTTPS}{22}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Arquitectura de servicios}{22}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}DHCP}{23}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}DNS}{24}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}HTTP y HTTPS}{25}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Respaldo de configuraciones por TFTP}{26}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Plan de pruebas integral}{26}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Enfoque}{26}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Pruebas de conectividad}{26}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Pruebas de servicios}{27}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Pruebas de seguridad}{27}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Resultados y criterio de aceptacion}{27}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Conclusiones}{27}{section.8}%
+\contentsline {section}{\numberline {9}Recomendaciones}{28}{section.9}%
+\contentsline {section}{\numberline {10}Bibliografia}{28}{section.10}%
+\contentsline {section}{\numberline {A}Anexo A: Tabla de direccionamiento completa}{29}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Anexo B: Glosario}{30}{appendix.Alph2}%
