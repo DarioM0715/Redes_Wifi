@@ -39,12 +39,20 @@
 
 \title[AndesNet]{AndesNet: red corporativa inalámbrica}
 \subtitle{WiFi 4 a WiFi 7, microondas y satélites GEO/LEO}
-\author[Tema 4]{Tema 4: medios inalámbricos\\[3pt]
-Alain Torres Rodríguez $\cdot$ Darío Martínez Otaño\\[2pt]
-Diago Rodríguez Acosta $\cdot$ Henry Delgado Villegas\\[2pt]
+\author[Tema 4]{Tema 4: medios inalámbricos\\[2pt]
+Alain Torres Rodríguez\\[1pt]
+Darío Martínez Otaño\\[1pt]
+Diago Rodríguez Acosta\\[1pt]
+Henry Delgado Villegas\\[1pt]
 Ronaldo Mario García Ares}
 \institute{Redes de Computadoras $\cdot$ Cisco Packet Tracer 9.0.1}
 \date{Diciembre de 2026}
+
+\hypersetup{
+  pdftitle={AndesNet: red corporativa inalámbrica},
+  pdfauthor={Alain Torres Rodríguez, Darío Martínez Otaño, Diago Rodríguez Acosta, Henry Delgado Villegas, Ronaldo Mario García Ares},
+  pdfsubject={Tema 4 - Redes de Computadoras - Cisco Packet Tracer 9.0.1}
+}
 
 \begin{document}
 
@@ -473,7 +481,7 @@ Ronaldo Mario García Ares}
     \column{0.52\textwidth}
       \begin{block}{Controles en switches y router}
         \begin{itemize}
-          \item \textbf{ACL GUEST-IN:} bloquea 10.10/16 y 10.20/16; solo permite Internet y DHCP/DNS
+          \item \textbf{ACL GUEST-IN:} solo permite DHCP, DNS, su gateway e Internet; bloquea las redes internas
           \item \textbf{ACL CORP-IN:} restringe accesos innecesarios
           \item \textbf{ACL OUTSIDE-IN:} filtra el tráfico entrante desde el ISP
           \item \textbf{Port-security:} máximo 1 MAC sticky, violación \texttt{shutdown}

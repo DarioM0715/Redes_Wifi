@@ -43,8 +43,8 @@
   citecolor=andes,
   urlcolor=andes,
   pdftitle={AndesNet: diseno de red corporativa con medios inalambricos},
-  pdfauthor={Equipo de Redes},
-  pdfsubject={Trabajo final de Redes de Computadoras}
+  pdfauthor={Alain Torres Rodriguez, Dario Martinez Otano, Diago Rodriguez Acosta, Henry Delgado Villegas, Ronaldo Mario Garcia Ares},
+  pdfsubject={Tema 4 - Trabajo final de Redes de Computadoras}
 }
 
 % ---------------------------------------------------------------------
@@ -178,7 +178,6 @@ bandas y antenas, radioenlaces de microondas y satelites GEO/LEO}
 \begin{tabular}{rl}
 \textbf{Asignatura:} & Redes de Computadoras \\[3pt]
 \textbf{Tema:} & Tema 4 \\[3pt]
-\textbf{Docente:} & \rule{6cm}{0.3pt} \\[3pt]
 \textbf{Integrantes:} & Alain Torres Rodr\'iguez \\[3pt]
  & Dar\'io Mart\'inez Ota\~no \\[3pt]
  & Diago Rodr\'iguez Acosta \\[3pt]
@@ -1007,10 +1006,11 @@ por razones de seguridad.
 
 \subsection{Listas de control de acceso}
 
-Se aplican tres ACL extendidas. La logica es: los invitados solo pueden resolver nombres
-con el DNS interno, navegar por HTTP/HTTPS y hacer ping hacia Internet, pero no alcanzar
-ninguna red interna; el trafico corporativo no puede entrar a la VLAN de invitados; y el
-trafico que llega de Internet solo se acepta si pertenece a una conexion establecida.
+Se aplican tres ACL extendidas. La logica es: los invitados obtienen su direccion por
+DHCP, resuelven nombres con el DNS interno, alcanzan su propio gateway, navegan por
+HTTP/HTTPS y hacen ping hacia Internet, pero no llegan a ninguna red interna; el trafico
+corporativo no puede entrar a la VLAN de invitados; y el trafico que llega de Internet solo
+se acepta si pertenece a una conexion establecida.
 
 \begin{table}[H]
 \centering
@@ -1021,7 +1021,7 @@ trafico que llega de Internet solo se acepta si pertenece a una conexion estable
 \toprule
 \textbf{Nombre} & \textbf{Aplicada en} & \textbf{Sentido} & \textbf{Reglas principales} \\
 \midrule
-GUEST-IN & Gi0/1.30 & Entrada & Permite DNS a 10.10.40.10, HTTP, HTTPS e ICMP; niega 10.10/16, 10.20/16, 10.30/16 y 10.255/16 \\
+GUEST-IN & Gi0/1.30 & Entrada & Permite DHCP (UDP 67), DNS a 10.10.40.10, ICMP al gateway 10.10.30.1, HTTP, HTTPS e ICMP general; niega 10.10/16, 10.20/16, 10.30/16 y 10.255/16 \\
 CORP-IN & Gi0/1.20 & Entrada & Niega el acceso a la VLAN 30; permite el resto \\
 OUTSIDE-IN & Gi0/0 & Entrada & Permite TCP establecido e ICMP; niega el resto \\
 \bottomrule
@@ -1030,7 +1030,9 @@ OUTSIDE-IN & Gi0/0 & Entrada & Permite TCP establecido e ICMP; niega el resto \\
 
 \begin{lstlisting}[style=ios,caption={ACL de invitados, corporativa y de borde.},label={lst:acl}]
 ip access-list extended GUEST-IN
+ permit udp any any eq 67
  permit udp any host 10.10.40.10 eq 53
+ permit icmp any host 10.10.30.1
  deny ip any 10.10.0.0 0.0.255.255
  deny ip any 10.20.0.0 0.0.255.255
  deny ip any 10.30.0.0 0.0.255.255
@@ -1050,8 +1052,12 @@ ip access-list extended OUTSIDE-IN
 
 El orden de las reglas es critico: las denegaciones hacia las redes internas deben ir
 antes de los permisos generales, porque IOS evalua de arriba hacia abajo y se detiene en
-la primera coincidencia. Ademas, toda ACL extendida termina en un \texttt{deny ip any
-any} implicito, que en este caso se hace explicito para que quede documentado.
+la primera coincidencia. Por eso los permisos de DHCP, de DNS y de ICMP hacia el gateway
+van al principio: la regla \texttt{deny ip any 10.10.0.0 0.0.255.255} tambien cubre la
+propia subred de invitados, de modo que sin esos permisos previos el telefono no obtendria
+direccion IP ni podria alcanzar su gateway. Ademas, toda ACL extendida termina en un
+\texttt{deny ip any any} implicito, que en este caso se hace explicito para que quede
+documentado.
 
 \subsection{Verificacion de la Parte 2}
 
@@ -1137,8 +1143,9 @@ suplantacion, por lo que se usa solo como control complementario.
 \subsubsection*{Segmentacion y control de acceso}
 
 La separacion en VLAN limita el dominio de broadcast y contiene un incidente. La ACL
-\texttt{GUEST-IN} impide que un visitante alcance las redes \texttt{10.10.0.0/16},
-\texttt{10.20.0.0/16}, \texttt{10.30.0.0/16} y \texttt{10.255.0.0/16}, mientras que
+\texttt{GUEST-IN} deja al visitante unicamente con DHCP, DNS, su gateway e Internet, e
+impide que alcance las redes \texttt{10.10.0.0/16}, \texttt{10.20.0.0/16},
+\texttt{10.30.0.0/16} y \texttt{10.255.0.0/16}, mientras que
 \texttt{CORP-IN} evita que el personal acceda a la VLAN de invitados. La ACL
 \texttt{OUTSIDE-IN} reduce la exposicion del borde.
 
@@ -1780,10 +1787,8 @@ X08 & ISP & \texttt{ping 10.10.10.10} & Falla & NAT oculta la red interna \\
 
 \subsection{Resultados y criterio de aceptacion}
 
-Se ejecutaron 26 pruebas: 10 de conectividad, 8 de servicios y 8 de seguridad. Todas
-pasaron en la ultima iteracion. Los dos unicos fallos iniciales fueron un cable directo
-entre \texttt{SW-CORE} y \texttt{SW-A1} (corregido a cruzado) y el pool DHCP de invitados
-con gateway distinto al de la subinterfaz (corregido). El criterio de aceptacion se cumple
+Se ejecutaron 26 pruebas: 10 de conectividad, 8 de servicios y 8 de seguridad, y todas
+pasaron en la version entregada. El criterio de aceptacion se cumple
 cuando el 100\,\% de las pruebas T, S y X pasa y la matriz de la Fase 8 del manual queda
 completa.
 

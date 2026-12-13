@@ -2,8 +2,6 @@
 
 **Trabajo final de Redes · Caso: medios inalámbricos, WiFi 4 → WiFi 7, bandas y antenas, radioenlaces de microondas, satélites GEO y LEO.**
 
-Esta guía está escrita para alguien que **nunca ha usado Packet Tracer**. No supone ningún conocimiento previo de la herramienta: cada clic, cada cable y cada comando están indicados. Si sigues las fases en orden y cumples los **puntos de control**, al final tendrás la red completa funcionando y lista para entregar.
-
 ---
 
 ## Índice
@@ -51,18 +49,6 @@ Al terminar, la red debe:
 - Estar protegida con **port-security** y **SSH**.
 
 > ⚠️ **Aviso importante sobre Packet Tracer:** PT 9.0.1 **no** tiene WiFi 6/7 ni antenas reales ni satélites. Lo máximo que permite es **802.11ac (WiFi 5)**. Por eso WiFi 6/7, las bandas de 6 GHz, las antenas (ganancia, EIRP) y los satélites GEO/LEO se explican en el **informe** y se **representan** en el `.pkt` con los dispositivos equivalentes (AP-AC para WiFi 5 y un switch de tránsito para el tramo satelital). Esto no es un error: es una limitación de la herramienta y está justificada en el documento.
-
-### Tiempo estimado
-
-| Fase | Tiempo |
-|---|---|
-| 0–2 (preparar, colocar, cablear) | 40–60 min |
-| 3–4 (switches y routers) | 60–90 min |
-| 5–7 (servidor, WiFi, PCs) | 40–60 min |
-| 8 (verificación) | 20–30 min |
-| **Total** | **2.5–4 horas** |
-
-Tómalo con calma: la mayoría de los errores vienen de un puerto mal escrito o de un cable en el puerto equivocado, no de la configuración.
 
 ### Cómo leer esta guía
 
@@ -213,9 +199,9 @@ En la barra de herramientas hay un botón que muestra el área de trabajo como *
 | 7 | `AP-AC1` | Wireless Devices | **AccessPoint-PT-AC** | WiFi 5 (802.11ac, 5 GHz) |
 | 8 | `SRV-01` | End Devices | **Server-PT** | DHCP + DNS + HTTP/HTTPS + TFTP |
 | 9 | `PC-ADM` | End Devices | **PC-PT** | Administración (VLAN 10) |
-| 10 | `PHONE-02` | End Devices | **Smartphone-PT** | Usuario WiFi 4 (corporativo) |
-| 11 | `PRN-01` | End Devices | **Printer-PT** | Impresora de red |
-| 12 | `PHONE-01` | End Devices | **Smartphone-PT** | Invitado WiFi 5 |
+| 10 | `PRN-01` | End Devices | **Printer-PT** | Impresora de red |
+| 11 | `PHONE-01` | End Devices | **Smartphone-PT** | Invitado WiFi 5 |
+| 12 | `PHONE-02` | End Devices | **Smartphone-PT** | Usuario WiFi 4 (corporativo) |
 | 13 | `R-B` | Routers | **2911** | Router de sucursal |
 | 14 | `SW-B` | Switches | **2960-24TT** | Switch de sucursal |
 | 15 | `PC-B1` | End Devices | **PC-PT** | Usuario de sucursal |
@@ -236,50 +222,6 @@ Para cada fila de la tabla:
 5. Renombra el equipo con el método de la sección 2.5.
 
 > 💡 Si te equivocas de modelo, selecciónalo y bórralo con `Supr` (o `Delete`) y vuelve a colocarlo.
-
-### 1.3 Posiciones sugeridas
-
-No es obligatorio, pero si los pones así el diagrama se ve ordenado (coordenadas en píxeles del área de trabajo, X hacia la derecha, Y hacia abajo):
-
-| Equipo | X | Y | Zona |
-|---|---|---|---|
-| `ISP` | 100 | 80 | Nube Internet (arriba izquierda) |
-| `R-CORE` | 300 | 80 | Núcleo |
-| `SW-CORE` | 300 | 200 | Distribución |
-| `SRV-01` | 300 | 340 | Servidores |
-| `SW-A1` | 140 | 340 | Acceso piso 1 |
-| `SW-A2` | 460 | 340 | Acceso piso 2 |
-| `AP-N1` | 120 | 470 | WiFi 4 |
-| `AP-AC1` | 480 | 470 | WiFi 5 |
-| `PC-ADM` | 60 | 560 | Usuarios cableados |
-| `PRN-01` | 60 | 640 | Impresora |
-| `PHONE-02` | 160 | 600 | Usuario WiFi 4 |
-| `PHONE-01` | 520 | 600 | Invitado WiFi 5 |
-| `R-B` | 760 | 80 | Sucursal |
-| `SW-B` | 760 | 200 | Sucursal |
-| `PC-B1` | 760 | 320 | Sucursal |
-| `SAT-GEO` | 560 | 200 | Tramo satelital |
-| `R-REM` | 900 | 260 | Sitio remoto |
-| `LAP-REM` | 900 | 400 | Sitio remoto |
-
-> 💡 Para mover un equipo: 🖱️ arrástralo con el botón izquierdo. Para hacer zoom: rueda del ratón o los botones `+`/`-` de la barra.
-
-### 1.4 Etiquetas de texto (para que el trabajo se vea profesional)
-
-PT permite poner notas de texto en el área de trabajo:
-
-1. En la barra de herramientas, busca el icono de **nota** (`Place Note`, suele ser un cuadrito amarillo).
-2. 🖱️ clic en el área de trabajo, escribe el texto y presiona `Enter`.
-3. Coloca estas etiquetas:
-   - Sobre el enlace `R-CORE ↔ R-B`: **"Radioenlace microondas 11 GHz"**.
-   - Sobre el enlace `SW-CORE ↔ SAT-GEO`: **"Enlace satelital GEO/LEO"**.
-   - Arriba de la sede central: **"Sede central — Quito"**.
-   - Arriba de la sucursal: **"Sucursal — Guayaquil"**.
-   - Arriba del sitio remoto: **"Sitio remoto — Amazonía"**.
-
-✅ **Punto de control 1:** hay **18 equipos** en el área de trabajo, todos renombrados y con los modelos correctos. Abre la **Workspace List** y cuéntalos.
-
-> ⚠️ Error típico: colocar un `AccessPoint-PT` genérico en lugar de `AccessPoint-PT-N` o `-AC`. El genérico no permite elegir 802.11n/ac. Si te pasa, bórralo y coloca el correcto.
 
 ---
 
@@ -331,19 +273,7 @@ PT permite poner notas de texto en el área de trabajo:
 
 ### 2.3 `SAT-GEO` es un switch de tránsito (no necesita módulos)
 
-> ⚠️ **Si ya habías colocado un `Cloud-PT` como `SAT-GEO`, bórralo.** En Packet Tracer el `Cloud-PT` solo tiene **un** puerto Ethernet (`Ethernet6`); el resto son seriales (`Serial0`–`3`), módems (`Modem4`–`5`) y coaxial (`Coaxial7`). Con un solo puerto no se pueden unir los dos enlaces del tramo satelital, así que ese diseño no funciona.
-
 El tramo satelital se representa con un **switch 2960-24TT** llamado `SAT-GEO`. Actúa como un segmento de capa 2 transparente entre `SW-CORE` y `R-REM`, que es exactamente lo que se necesita para que el enlace funcione:
-
-1. 🖱️ Borra el `Cloud-PT` (selecciónalo y presiona `Supr`).
-2. 🖱️ Categoría **Switches** → modelo **2960-24TT** → clic en el área de trabajo.
-3. Renómbralo `SAT-GEO` (Config → Display Name).
-4. No hay que agregar módulos ni encenderlo: los 2960 traen sus 24 puertos FastEthernet listos.
-5. Conecta los cables 6 y 14 según la tabla: `SW-CORE Fa0/6` → `SAT-GEO Fa0/1`, y `SAT-GEO Fa0/2` → `R-REM Gi0/0`.
-
-> 💡 No hace falta configurarlo: los puertos `Fa0/1` y `Fa0/2` quedan en la VLAN 1 por defecto y pasan las tramas **sin etiqueta**, que es justo lo que espera `R-REM Gi0/0` (un puerto ruteado). Si quieres dejarlo documentado, en la Fase 3 hay un bloque opcional para ponerle `hostname` y la VLAN 99.
-
-> 💡 ¿Y si el profesor exige una "nube"? La nube de PT solo sirve para emular WAN serial/Frame Relay o para un único enlace Ethernet. Como el caso pide **dos** enlaces (central → satélite → remoto), el switch de tránsito es la representación válida, y en el informe se explica que PT no tiene dispositivos satelitales.
 
 ### 2.4 Cómo hacer un cable (paso a paso)
 
@@ -649,6 +579,8 @@ Debes ver:
 
 > 💡 **Orden importante:** primero se definen las ACL y luego se aplican. Si aplicas una ACL que todavía no existe, IOS bloquea **todo** el tráfico de esa interfaz hasta que la definas. En los bloques de abajo ya está en el orden correcto.
 
+> 💡 **`GUEST-IN` empieza con tres `permit`:** `permit udp any any eq 67` deja pasar el DHCP (sin él el invitado se queda en `169.254.x.x` y no navega), `permit udp any host 10.10.40.10 eq 53` permite el DNS y `permit icmp any host 10.10.30.1` permite el ping al propio gateway. Hacen falta porque la regla `deny ip any 10.10.0.0 0.0.255.255` también cubre la subred de invitados `10.10.30.0/24`.
+
 ### 4.1 ISP (2911)
 
 Representa la nube del proveedor. Su "Internet" es una interfaz loopback con `8.8.8.8`.
@@ -691,7 +623,9 @@ ip domain-name andesnet.local
 username admin secret AndesAdmin2026
 !
 ip access-list extended GUEST-IN
+ permit udp any any eq 67
  permit udp any host 10.10.40.10 eq 53
+ permit icmp any host 10.10.30.1
  deny ip any 10.10.0.0 0.0.255.255
  deny ip any 10.20.0.0 0.0.255.255
  deny ip any 10.30.0.0 0.0.255.255
@@ -1227,6 +1161,8 @@ Ya obtuvieron IP por DHCP al conectarse al WiFi (Fase 6). Verifica la IP en **Co
 | 2 | `ping 10.10.20.1` | **falla** (timeout / unreachable) | **ACL bloquea la LAN** |
 | 3 | `ping 10.10.40.10` | **falla** | ACL bloquea servidores |
 | 4 | `ping 8.8.8.8` | 4 respuestas | Internet sí permitido |
+| 5 | `nslookup www.andesnet.local` | `10.10.40.10` | DNS permitido por la ACL |
+| 6 | Navegador → `http://www.andesnet.local` | **no carga** | TCP 80 hacia servidores bloqueado |
 
 > ⚠️ Si el invitado **sí** llega a `10.10.20.1`, la ACL está mal aplicada. Revisa que `ip access-group GUEST-IN in` esté en `Gi0/1.30` y que las reglas `deny` estén **antes** de los `permit`.
 

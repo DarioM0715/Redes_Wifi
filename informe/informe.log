@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.27)  13 DEC 2026 13:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.27)  13 DEC 2026 16:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1018,11 +1018,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 178.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 192.
+(Font)              <10> on input line 191.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 192.
+(Font)              <7> on input line 191.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 192.
+(Font)              <5> on input line 191.
  [1
 
 {C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Admi
@@ -1042,10 +1042,10 @@ Package spanish Warning: Replacing `T1/lmr/bx/sc' by
 \tf@toc=\write5
 \openout5 = `informe.toc'.
 
-LaTeX Info: Redefining \. on input line 238.
-LaTeX Info: Redefining \% on input line 238.
+LaTeX Info: Redefining \. on input line 237.
+LaTeX Info: Redefining \% on input line 237.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 238.
+(babel)             Reported on input line 237.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1066,8 +1066,8 @@ File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 \tf@lot=\write6
 \openout6 = `informe.lot'.
 
-LaTeX Info: Redefining \. on input line 241.
-LaTeX Info: Redefining \% on input line 241.
+LaTeX Info: Redefining \. on input line 240.
+LaTeX Info: Redefining \% on input line 240.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1083,8 +1083,8 @@ LaTeX Info: Redefining \% on input line 1.
 \tf@lof=\write7
 \openout7 = `informe.lof'.
 
-LaTeX Info: Redefining \. on input line 243.
-LaTeX Info: Redefining \% on input line 243.
+LaTeX Info: Redefining \. on input line 242.
+LaTeX Info: Redefining \% on input line 242.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1095,227 +1095,223 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [4{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.en
 c}]
-LaTeX Info: Redefining \. on input line 303.
-LaTeX Info: Redefining \% on input line 303.
+LaTeX Info: Redefining \. on input line 302.
+LaTeX Info: Redefining \% on input line 302.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.303 
+l.302 
        [1]
-Underfull \hbox (badness 10000) in paragraph at lines 326--326
+Underfull \hbox (badness 10000) in paragraph at lines 325--325
 []|\T1/lmr/m/n/10 WPA2-PSK en el .pkt; WPA3-
  []
 
 
-Underfull \hbox (badness 6110) in paragraph at lines 326--326
+Underfull \hbox (badness 6110) in paragraph at lines 325--325
 []|\T1/lmr/m/n/10 Se do-cu-men-ta el me-ca-nis-mo real
  []
 
-LaTeX Info: Redefining \. on input line 357.
-LaTeX Info: Redefining \% on input line 357.
+LaTeX Info: Redefining \. on input line 356.
+LaTeX Info: Redefining \% on input line 356.
 [2]
-LaTeX Info: Redefining \. on input line 448.
-LaTeX Info: Redefining \% on input line 448.
+LaTeX Info: Redefining \. on input line 447.
+LaTeX Info: Redefining \% on input line 447.
  [3]
-LaTeX Info: Redefining \. on input line 482.
-LaTeX Info: Redefining \% on input line 482.
+LaTeX Info: Redefining \. on input line 481.
+LaTeX Info: Redefining \% on input line 481.
  [4]
-Overfull \hbox (2.83118pt too wide) in paragraph at lines 507--507
+Overfull \hbox (2.83118pt too wide) in paragraph at lines 506--506
 []|\T1/lmr/bx/n/8 Generacion|  
  []
 
-LaTeX Info: Redefining \. on input line 532.
-LaTeX Info: Redefining \% on input line 532.
+LaTeX Info: Redefining \. on input line 531.
+LaTeX Info: Redefining \% on input line 531.
 [5]
-Underfull \hbox (badness 2884) in paragraph at lines 547--547
+Underfull \hbox (badness 2884) in paragraph at lines 546--546
 []|\T1/lmr/m/n/10 Personal, mo-vi-les, im-
  []
 
 
-Overfull \hbox (1.58865pt too wide) in paragraph at lines 572--572
+Overfull \hbox (1.58865pt too wide) in paragraph at lines 571--571
 []|\T1/lmr/bx/n/10 Ganancia|  
  []
 
 
-Overfull \hbox (17.07861pt too wide) in paragraph at lines 572--572
+Overfull \hbox (17.07861pt too wide) in paragraph at lines 571--571
 []|\T1/lmr/m/n/10 Omnidireccional|  
  []
 
 
-Overfull \hbox (2.85223pt too wide) in paragraph at lines 572--572
+Overfull \hbox (2.85223pt too wide) in paragraph at lines 571--571
 []|\T1/lmr/m/n/10 Omnidireccional 
  []
 
-LaTeX Info: Redefining \. on input line 589.
-LaTeX Info: Redefining \% on input line 589.
+LaTeX Info: Redefining \. on input line 588.
+LaTeX Info: Redefining \% on input line 588.
 [6{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C
 :/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
-LaTeX Info: Redefining \. on input line 654.
-LaTeX Info: Redefining \% on input line 654.
+LaTeX Info: Redefining \. on input line 653.
+LaTeX Info: Redefining \% on input line 653.
 
 [7{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
 c}]
-LaTeX Info: Redefining \. on input line 710.
-LaTeX Info: Redefining \% on input line 710.
+LaTeX Info: Redefining \. on input line 709.
+LaTeX Info: Redefining \% on input line 709.
  [8]
-LaTeX Info: Redefining \. on input line 767.
-LaTeX Info: Redefining \% on input line 767.
+LaTeX Info: Redefining \. on input line 766.
+LaTeX Info: Redefining \% on input line 766.
  [9]
-Overfull \hbox (2.89185pt too wide) in paragraph at lines 806--806
+Overfull \hbox (2.89185pt too wide) in paragraph at lines 805--805
 []|\T1/lmr/m/n/10 255.255.255.252|  
  []
 
 
-Overfull \hbox (2.89185pt too wide) in paragraph at lines 806--806
+Overfull \hbox (2.89185pt too wide) in paragraph at lines 805--805
 []|\T1/lmr/m/n/10 255.255.255.252|  
  []
 
 
-Overfull \hbox (2.89185pt too wide) in paragraph at lines 806--806
+Overfull \hbox (2.89185pt too wide) in paragraph at lines 805--805
 []|\T1/lmr/m/n/10 255.255.255.252|  
  []
 
-LaTeX Info: Redefining \. on input line 808.
-LaTeX Info: Redefining \% on input line 808.
+LaTeX Info: Redefining \. on input line 807.
+LaTeX Info: Redefining \% on input line 807.
 [10]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 841.
-LaTeX Info: Redefining \. on input line 849.
-LaTeX Info: Redefining \% on input line 849.
+nput line 840.
+LaTeX Info: Redefining \. on input line 848.
+LaTeX Info: Redefining \% on input line 848.
  [11]
-LaTeX Info: Redefining \. on input line 915.
-LaTeX Info: Redefining \% on input line 915.
+LaTeX Info: Redefining \. on input line 914.
+LaTeX Info: Redefining \% on input line 914.
  [12]
-LaTeX Info: Redefining \. on input line 979.
-LaTeX Info: Redefining \% on input line 979.
+LaTeX Info: Redefining \. on input line 978.
+LaTeX Info: Redefining \% on input line 978.
  [13]
-Underfull \hbox (badness 4120) in paragraph at lines 1028--1028
-\T1/lmr/m/n/10 ICMP; nie-ga 10.10/16, 10.20/16, 10.30/16 y
- []
-
-LaTeX Info: Redefining \. on input line 1047.
-LaTeX Info: Redefining \% on input line 1047.
-[14]
-Underfull \hbox (badness 2512) in paragraph at lines 1075--1075
+LaTeX Info: Redefining \. on input line 1046.
+LaTeX Info: Redefining \% on input line 1046.
+ [14]
+Underfull \hbox (badness 2512) in paragraph at lines 1081--1081
 []|\T1/lmr/m/n/10 Ruta S* por 200.1.1.1 y ru-tas O a 10.20/16 y
  []
 
 
-Overfull \hbox (0.97105pt too wide) in paragraph at lines 1119--1119
+Overfull \hbox (0.97105pt too wide) in paragraph at lines 1125--1125
 []|\T1/lmr/bx/n/8 Impacto|  
  []
 
-LaTeX Info: Redefining \. on input line 1121.
-LaTeX Info: Redefining \% on input line 1121.
+LaTeX Info: Redefining \. on input line 1127.
+LaTeX Info: Redefining \% on input line 1127.
 [15]
-LaTeX Info: Redefining \. on input line 1151.
-LaTeX Info: Redefining \% on input line 1151.
+LaTeX Info: Redefining \. on input line 1158.
+LaTeX Info: Redefining \% on input line 1158.
  [16]
-Overfull \hbox (6.53854pt too wide) in paragraph at lines 1205--1205
+Overfull \hbox (6.53854pt too wide) in paragraph at lines 1212--1212
 []|\T1/lmr/m/n/10 Administrador|  
  []
 
-LaTeX Info: Redefining \. on input line 1207.
-LaTeX Info: Redefining \% on input line 1207.
+LaTeX Info: Redefining \. on input line 1214.
+LaTeX Info: Redefining \% on input line 1214.
 [17]
-LaTeX Info: Redefining \. on input line 1258.
-LaTeX Info: Redefining \% on input line 1258.
+LaTeX Info: Redefining \. on input line 1265.
+LaTeX Info: Redefining \% on input line 1265.
  [18]
-Underfull \hbox (badness 10000) in alignment at lines 1311--1311
+Underfull \hbox (badness 10000) in alignment at lines 1318--1318
 [][][][][] 
  []
 
-LaTeX Info: Redefining \. on input line 1351.
-LaTeX Info: Redefining \% on input line 1351.
+LaTeX Info: Redefining \. on input line 1358.
+LaTeX Info: Redefining \% on input line 1358.
 [19]
-Overfull \hbox (2.55577pt too wide) in paragraph at lines 1374--1374
+Overfull \hbox (2.55577pt too wide) in paragraph at lines 1381--1381
  []|\T1/lmr/bx/n/8 Nivel| 
  []
 
-LaTeX Info: Redefining \. on input line 1380.
-LaTeX Info: Redefining \% on input line 1380.
+LaTeX Info: Redefining \. on input line 1387.
+LaTeX Info: Redefining \% on input line 1387.
 [20]
-LaTeX Info: Redefining \. on input line 1434.
-LaTeX Info: Redefining \% on input line 1434.
+LaTeX Info: Redefining \. on input line 1441.
+LaTeX Info: Redefining \% on input line 1441.
  [21]
-Overfull \hbox (2.34283pt too wide) in paragraph at lines 1473--1473
+Overfull \hbox (2.34283pt too wide) in paragraph at lines 1480--1480
 []|\T1/lmr/bx/n/10 Frecuencia|  
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 1496.
-LaTeX Info: Redefining \. on input line 1511.
-LaTeX Info: Redefining \% on input line 1511.
+(Font)              <9> on input line 1503.
+LaTeX Info: Redefining \. on input line 1518.
+LaTeX Info: Redefining \% on input line 1518.
 [22]
-LaTeX Info: Redefining \. on input line 1558.
-LaTeX Info: Redefining \% on input line 1558.
+LaTeX Info: Redefining \. on input line 1565.
+LaTeX Info: Redefining \% on input line 1565.
  [23]
-Overfull \hbox (1.20583pt too wide) in paragraph at lines 1594--1594
+Overfull \hbox (1.20583pt too wide) in paragraph at lines 1601--1601
 []|\T1/lmr/m/n/10 CNAME|  
  []
 
-LaTeX Info: Redefining \. on input line 1627.
-LaTeX Info: Redefining \% on input line 1627.
+LaTeX Info: Redefining \. on input line 1634.
+LaTeX Info: Redefining \% on input line 1634.
 [24]
-Overfull \hbox (3.18076pt too wide) in paragraph at lines 1640--1640
+Overfull \hbox (3.18076pt too wide) in paragraph at lines 1647--1647
 []|\T1/lmr/bx/n/10 Puerto|  
  []
 
 
-Overfull \hbox (5.04729pt too wide) in paragraph at lines 1640--1640
+Overfull \hbox (5.04729pt too wide) in paragraph at lines 1647--1647
 \T1/lmr/m/n/10 (HMAC/AEAD)|  
  []
 
 
-Underfull \hbox (badness 1092) in paragraph at lines 1646--1654
+Underfull \hbox (badness 1092) in paragraph at lines 1653--1661
 \T1/lmr/m/n/10.95 be-ce-ras de se-gu-ri-dad que Pac-ket Tra-cer no per-mi-te co
 n-fi-gu-rar pe-ro que son par-te de las
  []
 
 
-Underfull \hbox (badness 1226) in paragraph at lines 1646--1654
+Underfull \hbox (badness 1226) in paragraph at lines 1653--1661
 \T1/lmr/m/n/10.95 bue-nas prac-ti-cas: \T1/lmtt/m/n/10.95 Strict-Transport-Secu
 rity \T1/lmr/m/n/10.95 (obli-ga al na-ve-ga-dor a usar HTTPS du-ran-
  []
 
 
-Underfull \hbox (badness 2318) in paragraph at lines 1646--1654
+Underfull \hbox (badness 2318) in paragraph at lines 1653--1661
 \T1/lmr/m/n/10.95 te un pe-rio-do), \T1/lmtt/m/n/10.95 Content-Security-Policy 
 \T1/lmr/m/n/10.95 (res-trin-ge el ori-gen de scripts, es-ti-los e ima-
  []
 
 
-Overfull \hbox (26.38704pt too wide) in paragraph at lines 1658--1661
+Overfull \hbox (26.38704pt too wide) in paragraph at lines 1665--1668
 []\T1/lmr/m/n/10.95 El ob-je-ti-vo es que una pe-ti-cion a \T1/lmtt/m/n/10.95 h
 ttp://www.andesnet.local \T1/lmr/m/n/10.95 ter-mi-ne en \T1/lmtt/m/n/10.95 http
 s://www.andesnet.local\T1/lmr/m/n/10.95 .
  []
 
-LaTeX Info: Redefining \. on input line 1687.
-LaTeX Info: Redefining \% on input line 1687.
+LaTeX Info: Redefining \. on input line 1694.
+LaTeX Info: Redefining \% on input line 1694.
 [25]
-LaTeX Info: Redefining \. on input line 1757.
-LaTeX Info: Redefining \% on input line 1757.
+LaTeX Info: Redefining \. on input line 1764.
+LaTeX Info: Redefining \% on input line 1764.
  [26]
-LaTeX Info: Redefining \. on input line 1808.
-LaTeX Info: Redefining \% on input line 1808.
+LaTeX Info: Redefining \. on input line 1813.
+LaTeX Info: Redefining \% on input line 1813.
  [27]
-LaTeX Info: Redefining \. on input line 1858.
-LaTeX Info: Redefining \% on input line 1858.
+LaTeX Info: Redefining \. on input line 1865.
+LaTeX Info: Redefining \% on input line 1865.
  [28]
-Underfull \hbox (badness 10000) in paragraph at lines 1904--1906
+Underfull \hbox (badness 10000) in paragraph at lines 1909--1911
 []\T1/lmr/m/n/10 SpaceX, ``Star-link: Tech-no-logy,'' 2026. [En li-nea]. Dis-po
 -ni-ble en:
  []
 
 ignored error: Infinite glue shrinkage found in box being split
-LaTeX Info: Redefining \. on input line 1957.
-LaTeX Info: Redefining \% on input line 1957.
+LaTeX Info: Redefining \. on input line 1962.
+LaTeX Info: Redefining \% on input line 1962.
  [29]
-LaTeX Info: Redefining \. on input line 2001.
-LaTeX Info: Redefining \% on input line 2001.
+LaTeX Info: Redefining \. on input line 2006.
+LaTeX Info: Redefining \% on input line 2006.
  [30]
 (informe.aux
 LaTeX Info: Redefining \. on input line 7.
@@ -1333,9 +1329,9 @@ Package rerunfilecheck Info: File `informe.out' has not changed.
 (rerunfilecheck)             Checksum: 11F1A05568EC4F7939A4560E3C84780E;2758.
  ) 
 Here is how much of TeX's memory you used:
- 28142 strings out of 467871
- 522622 string characters out of 5418375
- 1069693 words of memory out of 5000000
+ 28144 strings out of 467871
+ 522650 string characters out of 5418375
+ 1070446 words of memory out of 5000000
  56221 multiletter control sequences out of 15000+600000
  720433 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1361,9 +1357,9 @@ dmin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Ad
 min/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/Adm
 in/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Adm
 in/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb>
-Output written on informe.pdf (35 pages, 616177 bytes).
+Output written on informe.pdf (35 pages, 617405 bytes).
 PDF statistics:
- 736 PDF objects out of 1000 (max. 8388607)
- 338 named destinations out of 1000 (max. 500000)
+ 738 PDF objects out of 1000 (max. 8388607)
+ 340 named destinations out of 1000 (max. 500000)
  117 words of extra memory for PDF output out of 10000 (max. 10000000)
 
