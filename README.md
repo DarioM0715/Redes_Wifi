@@ -213,7 +213,7 @@ En la barra de herramientas hay un botón que muestra el área de trabajo como *
 | 7 | `AP-AC1` | Wireless Devices | **AccessPoint-PT-AC** | WiFi 5 (802.11ac, 5 GHz) |
 | 8 | `SRV-01` | End Devices | **Server-PT** | DHCP + DNS + HTTP/HTTPS + TFTP |
 | 9 | `PC-ADM` | End Devices | **PC-PT** | Administración (VLAN 10) |
-| 10 | `LAP-01` | End Devices | **Laptop-PT** | Usuario WiFi 4 |
+| 10 | `PHONE-02` | End Devices | **Smartphone-PT** | Usuario WiFi 4 (corporativo) |
 | 11 | `PRN-01` | End Devices | **Printer-PT** | Impresora de red |
 | 12 | `PHONE-01` | End Devices | **Smartphone-PT** | Invitado WiFi 5 |
 | 13 | `R-B` | Routers | **2911** | Router de sucursal |
@@ -223,7 +223,7 @@ En la barra de herramientas hay un botón que muestra el área de trabajo como *
 | 17 | `R-REM` | Routers | **2911** | Router del sitio remoto |
 | 18 | `LAP-REM` | End Devices | **Laptop-PT** | Usuario del sitio remoto |
 
-> ⚠️ `PHONE-01` es un **Smartphone-PT**. Si al final no logra conectarse al WiFi (ver Fase 6), puedes reemplazarlo por una **Laptop-PT** con el módulo `PT-HOST-NM-1W-AC`. El informe menciona ambas variantes.
+> 💡 `PHONE-01` y `PHONE-02` son **Smartphone-PT**: traen la interfaz inalámbrica integrada, así que no hay que instalar módulos. `PHONE-02` usa el SSID corporativo (`ANDES-CORP`, 2.4 GHz) y `PHONE-01` el de invitados (`ANDES-GUEST`, 5 GHz).
 
 ### 1.2 Cómo colocar cada equipo
 
@@ -253,7 +253,7 @@ No es obligatorio, pero si los pones así el diagrama se ve ordenado (coordenada
 | `AP-AC1` | 480 | 470 | WiFi 5 |
 | `PC-ADM` | 60 | 560 | Usuarios cableados |
 | `PRN-01` | 60 | 640 | Impresora |
-| `LAP-01` | 160 | 600 | Usuario WiFi 4 |
+| `PHONE-02` | 160 | 600 | Usuario WiFi 4 |
 | `PHONE-01` | 520 | 600 | Invitado WiFi 5 |
 | `R-B` | 760 | 80 | Sucursal |
 | `SW-B` | 760 | 200 | Sucursal |
@@ -326,7 +326,7 @@ PT permite poner notas de texto en el área de trabajo:
 
 | # | Cliente | AP | Banda | Tipo de enlace |
 |---|---|---|---|---|
-| W1 | `LAP-01` | `AP-N1` | 2.4 GHz — WiFi 4 | Inalámbrico (SSID `ANDES-CORP`) |
+| W1 | `PHONE-02` | `AP-N1` | 2.4 GHz - WiFi 4 | Inalámbrico (SSID `ANDES-CORP`) |
 | W2 | `PHONE-01` | `AP-AC1` | 5 GHz — WiFi 5 | Inalámbrico (SSID `ANDES-GUEST`) |
 
 ### 2.3 `SAT-GEO` es un switch de tránsito (no necesita módulos)
@@ -371,11 +371,13 @@ El tramo satelital se representa con un **switch 2960-24TT** llamado `SAT-GEO`. 
 1. 🖱️ clic en `SW-CORE`.
 2. Pestaña **CLI**.
 3. Presiona **Enter** hasta ver `Switch>`.
-4. Escribe `enable` y Enter. Verás `Switch#`.
+4. Escribe `enable` y Enter. La **primera vez** verás `Switch#` directamente; en cuanto el equipo tenga configurada la contraseña (desde la sección 3.2 en adelante), te pedirá `Password:`. Escribe `AndesEnable2026` y Enter. No se muestra nada mientras teclas: es normal. Verás `Switch#`.
 5. Escribe `configure terminal` y Enter. Verás `Switch(config)#`.
 
 A partir de ahí, copia y pega cada bloque. Al final de cada switch: `end` y `write memory`.
 
+> 💡 **Contraseña de `enable`:** todos los routers y switches usan `AndesEnable2026` (se configura con `enable secret`). Es sensible a mayúsculas y no se muestra al escribir. Si prefieres que no la pida, entra con ella y ejecuta `configure terminal` → `no enable secret` → `end` → `write memory`.
+>
 > 💡 El símbolo `!` inicia un comentario: IOS lo ignora. Puedes pegarlo sin problema.
 
 ### 3.2 SW-CORE (3560-24PS)
@@ -1051,6 +1053,8 @@ Pestaña **Services** → **DHCP**. Verifica **Service: On** y crea un pool por 
 - **Services → DNS**: deben aparecer los 3 registros.
 - **Desktop → Command Prompt**: escribe `ping 10.10.40.1` → debe responder.
 
+> ⚠️ Si el ping da `Request timed out`, no es OSPF ni NAT: el servidor y su gateway están en la misma subred. Revisa la lista del **Anexo A.14** (modo Simulation, IP del servidor, puerto `Fa0/5`, VLAN 40 y troncal).
+
 ✅ **Punto de control 5:** el servidor responde a `ping 10.10.40.1`, tiene los 4 pools DHCP y los 3 registros DNS.
 
 ---
@@ -1101,19 +1105,25 @@ Pestaña **Services** → **DHCP**. Verifica **Service: On** y crea un pool por 
 
 > 💡 Los AP de PT tienen un **alcance** limitado. Si un cliente no "ve" la red, acerca el cliente al AP en el área de trabajo y sube el `Coverage Range` a `250` o `300`.
 
-### 6.3 LAP-01 — agregar la tarjeta WiFi y conectarse
+### 6.3 PHONE-02 — cliente corporativo (2.4 GHz)
 
-La laptop viene **sin** tarjeta inalámbrica. Hay que instalarla:
+`PHONE-02` es un **Smartphone-PT**: la interfaz inalámbrica viene integrada, así que no hay que instalar módulos ni tocar la pestaña Physical.
 
-1. 🖱️ clic en `LAP-01`.
-2. Pestaña **Physical**.
-3. En la parte inferior derecha hay un **botón de encendido**. 🖱️ clic para **apagar** la laptop (la luz se apaga).
-4. A la izquierda aparece la lista de módulos. 🖱️ **arrastra** `WPC300N` hasta la ranura vacía de la laptop.
-5. 🖱️ clic de nuevo en el botón de encendido para **encenderla**.
-6. Pestaña **Desktop** → **PC Wireless**.
-7. 🖱️ clic en **Connect** → **Refresh**. Debe aparecer `ANDES-CORP`.
-8. Selecciónala, 🖱️ **Connect**, escribe la clave `AndesNet2026` y 🖱️ **Connect**.
-9. Espera unos segundos. Debe decir **Connected** y mostrar la señal.
+1. 🖱️ clic en `PHONE-02`.
+2. Pestaña **Config**.
+3. En el panel izquierdo, elige la interfaz inalámbrica (`Wireless0` o `WLAN0`).
+4. Llena:
+
+| Campo | Valor |
+|---|---|
+| Port Status | **On** |
+| SSID | `ANDES-CORP` |
+| Authentication | `WPA2-PSK` |
+| Passphrase | `AndesNet2026` |
+| Encryption Type | `AES` |
+
+5. Arrastra `PHONE-02` cerca de `AP-N1` en el área de trabajo y espera unos segundos.
+6. Verifica la IP en **Config → `Wireless0`**: debe ser `10.10.20.x` con gateway `10.10.20.1`. Si tu versión muestra Command Prompt, también sirve `ipconfig`.
 
 ### 6.4 PHONE-01 — invitado WiFi 5
 
@@ -1123,9 +1133,9 @@ La laptop viene **sin** tarjeta inalámbrica. Hay que instalarla:
 4. Escribe el SSID `ANDES-GUEST` y la clave `Invitados2026` (o usa la app de WiFi de la pestaña **Desktop**, si tu versión la muestra).
 5. Cierra la ventana.
 
-> ⚠️ **Si el smartphone no ve `ANDES-GUEST`:** es porque el AP-AC está en 5 GHz y ese cliente no soporta esa banda. Solución: reemplaza `PHONE-01` por una **Laptop-PT** con el módulo `PT-HOST-NM-1W-AC` (ese módulo sí es 5 GHz/802.11ac) y conéctala igual que `LAP-01`. El resto de la guía no cambia.
+> 💡 Si un cliente no ve el SSID, acércalo al AP en el área de trabajo y sube el `Coverage Range` del AP a `250`–`300`. Revisa también que el SSID y la clave coincidan exactamente.
 
-✅ **Punto de control 6:** `LAP-01` está **conectada** a `ANDES-CORP` y `PHONE-01` a `ANDES-GUEST`. En la pestaña **Desktop → Command Prompt** de la laptop, `ipconfig` debe mostrar una IP `10.10.20.x`.
+✅ **Punto de control 6:** `PHONE-02` está **conectado** a `ANDES-CORP` con IP `10.10.20.x` y `PHONE-01` a `ANDES-GUEST` con IP `10.10.30.x`.
 
 ---
 
@@ -1173,14 +1183,14 @@ La laptop viene **sin** tarjeta inalámbrica. Hay que instalarla:
 1. `LAP-REM` → **Desktop** → **IP Configuration** → **DHCP**.
 2. Debe obtener `10.30.60.100` (o similar), gateway `10.30.60.1`, DNS `10.10.40.10`.
 
-### 7.5 LAP-01 y PHONE-01
+### 7.5 PHONE-02 y PHONE-01
 
-Ya obtuvieron IP por DHCP al conectarse al WiFi (Fase 6). Verifica con `ipconfig`:
+Ya obtuvieron IP por DHCP al conectarse al WiFi (Fase 6). Verifica la IP en **Config → `Wireless0`** (o con `ipconfig`):
 
-- `LAP-01`: `10.10.20.100` aprox., gateway `10.10.20.1`.
+- `PHONE-02`: `10.10.20.100` aprox., gateway `10.10.20.1`.
 - `PHONE-01`: `10.10.30.100` aprox., gateway `10.10.30.1`.
 
-✅ **Punto de control 7:** los 6 equipos finales tienen IP coherente con su VLAN. Si alguno tiene `169.254.x.x` o `0.0.0.0`, no avances: revisa el Anexo A.
+✅ **Punto de control 7:** los 7 equipos finales tienen IP coherente con su VLAN. Si alguno tiene `169.254.x.x` o `0.0.0.0`, no avances: revisa el Anexo A.
 
 ---
 
@@ -1220,11 +1230,11 @@ Ya obtuvieron IP por DHCP al conectarse al WiFi (Fase 6). Verifica con `ipconfig
 
 > ⚠️ Si el invitado **sí** llega a `10.10.20.1`, la ACL está mal aplicada. Revisa que `ip access-group GUEST-IN in` esté en `Gi0/1.30` y que las reglas `deny` estén **antes** de los `permit`.
 
-### 8.3 Pruebas desde LAP-01 (WiFi 4)
+### 8.3 Pruebas desde PHONE-02 (WiFi 4)
 
-| # | Comando | Resultado esperado |
+| # | Comando / acción | Resultado esperado |
 |---|---|---|
-| 1 | `ipconfig` | IP `10.10.20.x`, gateway `10.10.20.1` |
+| 1 | `ipconfig` (o **Config → `Wireless0`**) | IP `10.10.20.x`, gateway `10.10.20.1` |
 | 2 | `ping 10.10.40.10` | 4 respuestas |
 | 3 | Navegador → `http://www.andesnet.local` | Página de AndesNet |
 
@@ -1390,9 +1400,9 @@ Comprueba con `show ip ospf neighbor`: debe decir `FULL`, no `INIT` ni `EXSTART`
 | El AP está apagado | `Port Status: On` |
 | SSID distinto (mayúsculas) | Debe ser exactamente `ANDES-CORP` / `ANDES-GUEST` |
 | Clave incorrecta | `AndesNet2026` / `Invitados2026` |
-| Banda incompatible | AP-AC en 5 GHz: usa un cliente 5 GHz (`PT-HOST-NM-1W-AC`) |
+| Banda incompatible | `AP-AC1` trabaja en 5 GHz: el cliente debe soportar esa banda |
 | Fuera de cobertura | Acerca el cliente al AP o sube `Coverage Range` |
-| La laptop no tiene tarjeta | Agrega `WPC300N` con la laptop apagada |
+| El cliente no tiene interfaz inalámbrica | Usa `Smartphone-PT` o `TabletPC-PT` (WiFi integrado); `Laptop-PT` requiere módulo |
 | El canal no es válido | Usa `6` (2.4 GHz) y `36` (5 GHz), o `Auto` |
 
 ### A.8 El invitado llega a la red interna
@@ -1429,6 +1439,94 @@ O espera 30 segundos y presiona `Ctrl+Shift+6`.
 ### A.12 Todo funciona pero al reabrir el archivo no
 
 No guardaste. `Ctrl+S`, cierra y vuelve a abrir. Si el problema persiste, revisa que hayas guardado sobre `Trabajo de Redes.pkt` y no sobre una copia.
+
+### A.13 Al escribir `enable` pide `Password:`
+
+Es correcto: la guía configura `enable secret AndesEnable2026` en todos los routers y
+switches (Fases 3 y 4). Escribe la clave tal cual, respetando mayúsculas:
+
+```text
+enable
+Password: AndesEnable2026
+```
+
+No se ve nada mientras escribes; es normal. Si no la recuerdas, prueba `AndesEnable2026`
+y confirma que el teclado no esté en mayúsculas fijas. Para dejar de pedirla:
+
+```text
+enable
+AndesEnable2026
+configure terminal
+no enable secret
+end
+write memory
+```
+
+> ⚠️ Quitar la contraseña de `enable` deja el equipo sin protección de acceso. Hazlo solo
+> si el docente lo pide o si es un archivo de práctica; en el informe se asume que está
+> configurada.
+
+### A.14 `SRV-01` no hace ping a `10.10.40.1`
+
+Es la primera prueba de la Fase 5. Como el servidor y su gateway están en la **misma
+subred**, un fallo aquí es de **capa 2** (VLAN 40, puerto o cable) o de la IP del
+servidor: **no intervienen OSPF, NAT ni ACL**. Revisa en este orden:
+
+1. **Modo Realtime.** Si estás en **Simulation**, los paquetes quedan detenidos y el ping
+   muestra `Request timed out`. Pulsa el botón del reloj para volver a **Realtime**, o
+   pulsa **Play** para ejecutar la simulación. Espera ~30 s si acabas de encender.
+2. **IP del servidor.** `SRV-01` → **Desktop** → **IP Configuration** → opción **Static**
+   (no DHCP). Debe tener `10.10.40.10`, máscara `255.255.255.0` y gateway `10.10.40.1`.
+   Compruébalo en el Command Prompt del servidor con `ipconfig`. Si ves `169.254.x.x`, el
+   servidor quedó en DHCP y no hay pool para la VLAN 40.
+3. **Puerto correcto.** El cable debe llegar a `SW-CORE FastEthernet0/5`. En `SW-CORE`:
+
+   ```text
+   show interfaces status
+   show vlan brief
+   ```
+
+   `Fa0/5` debe aparecer `connected` y dentro de la **VLAN 40**. Si está en `VLAN 1`, en
+   `disabled` o `notconnect`, el problema es el puerto o el cable (los puertos `Fa0/7-24` y
+   `Gi0/1-2` están apagados por la configuración).
+
+4. **Troncal.** En `SW-CORE`, `show interfaces trunk`: `Fa0/1` debe estar en `trunking` y
+   la VLAN 40 debe figurar entre las VLAN permitidas y activas.
+5. **Subinterfaz del router.** En `R-CORE`:
+
+   ```text
+   show ip interface brief
+   show running-config interface GigabitEthernet0/1.40
+   ```
+
+   Debe aparecer `Gi0/1.40  10.10.40.1  YES manual up  up` y el bloque debe contener
+   `encapsulation dot1Q 40` y `ip address 10.10.40.1 255.255.255.0`. Comprueba también
+   que `Gi0/1` esté `up/up` (sin `shutdown`).
+6. **Prueba inversa.** Desde `R-CORE`: `ping 10.10.40.10`. Si responde, el fallo está en el
+   servidor (IP, máscara o modo DHCP); si no responde, está en el tramo switch–router
+   (pasos 3 a 5).
+
+| Síntoma | Causa más probable | Solución |
+|---|---|---|
+| `Request timed out` en modo Simulation | La simulación está en pausa | Volver a Realtime o pulsar Play |
+| `ipconfig` muestra `169.254.x.x` | El servidor quedó en DHCP | Poner la IP en **Static** |
+| `Fa0/5` en VLAN 1 | No se aplicó `switchport access vlan 40` | Reaplicar el bloque de `Fa0/5` |
+| `Fa0/5` en `disabled` | Puerto apagado por el `shutdown` del rango | `interface Fa0/5` → `no shutdown` |
+| `Gi0/1.40` en `down` | Falta `no shutdown` en `Gi0/1` o VLAN mal encapsulada | Revisar la subinterfaz |
+| Responde el router pero no el servidor | Máscara o gateway mal escritos | Corregir la IP del servidor |
+
+### A.15 Una prueba falla hasta guardar, cerrar y reabrir el archivo
+
+Packet Tracer a veces arranca un servicio (DHCP, DNS, HTTP) o una interfaz virtual con el
+estado anterior del archivo. Si una prueba falla pero la configuración es correcta:
+
+1. `Ctrl+S` para guardar.
+2. Cierra Packet Tracer por completo.
+3. Abre de nuevo `Trabajo de Redes.pkt`.
+4. Repite la prueba. Lo habitual es que ahora responda.
+
+Si tras reabrir sigue fallando, el problema sí está en la configuración: vuelve a la lista
+del Anexo A que corresponda.
 
 ---
 
@@ -1506,7 +1604,7 @@ Si aun así quieres intentarlo:
 | PC-ADM | 10.10.10.10 | Estático | 10 | 10.10.10.1 |
 | PRN-01 | 10.10.20.50 | Estático | 20 | 10.10.20.1 |
 | SRV-01 | 10.10.40.10 | Estático | 40 | 10.10.40.1 |
-| LAP-01 | DHCP (10.10.20.100) | DHCP | 20 (WiFi) | 10.10.20.1 |
+| PHONE-02 | DHCP (10.10.20.100) | DHCP | 20 (WiFi) | 10.10.20.1 |
 | PHONE-01 | DHCP (10.10.30.100) | DHCP | 30 (WiFi) | 10.10.30.1 |
 | PC-B1 | DHCP (10.20.50.100) | DHCP | 50 | 10.20.50.1 |
 | LAP-REM | DHCP (10.30.60.100) | DHCP | — | 10.30.60.1 |
@@ -1528,7 +1626,7 @@ Si aun así quieres intentarlo:
 |---|---|---|
 | **Copper Straight-Through** (directo) | 10 | ISP–R-CORE, R-CORE–SW-CORE, SW-CORE–SRV-01, SW-A1–PC-ADM, SW-A1–PRN-01, SW-A1–AP-N1, SW-A2–AP-AC1, R-B–SW-B, SW-B–PC-B1, SAT-GEO–R-REM |
 | **Copper Cross-Over** (cruzado) | 5 | SW-CORE–SW-A1, SW-CORE–SW-A2, SW-CORE–SAT-GEO, R-CORE–R-B, R-REM–LAP-REM |
-| **Inalámbrico** (sin cable) | 2 | LAP-01–AP-N1, PHONE-01–AP-AC1 |
+| **Inalámbrico** (sin cable) | 2 | PHONE-02–AP-N1, PHONE-01–AP-AC1 |
 
 ---
 

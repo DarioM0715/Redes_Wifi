@@ -39,7 +39,10 @@
 
 \title[AndesNet]{AndesNet: red corporativa inalámbrica}
 \subtitle{WiFi 4 a WiFi 7, microondas y satélites GEO/LEO}
-\author{Equipo de Redes}
+\author[Tema 4]{Tema 4: medios inalámbricos\\[3pt]
+Alain Torres Rodríguez $\cdot$ Darío Martínez Otaño\\[2pt]
+Diago Rodríguez Acosta $\cdot$ Henry Delgado Villegas\\[2pt]
+Ronaldo Mario García Ares}
 \institute{Redes de Computadoras $\cdot$ Cisco Packet Tracer 9.0.1}
 \date{Diciembre de 2026}
 
@@ -143,7 +146,7 @@
     \node[ap] (ac1) at (5.0,-0.3) {AP-AC1};
     \node[pc] (adm) at (-1.6,0.0) {PC-ADM};
     \node[pc] (prn) at (-1.6,-1.0) {PRN-01};
-    \node[pc] (lap) at (0.9,-1.0) {LAP-01};
+    \node[pc] (ph2) at (0.9,-1.0) {PHONE-02};
     \node[pc] (ph) at (5.9,-1.0) {PHONE-01};
     \node[rt] (rb) at (7.2,3.4) {R-B};
     \node[sw] (sb) at (7.2,1.9) {SW-B};
@@ -158,7 +161,7 @@
     \draw[ln] (sc) -- (a1);
     \draw[ln] (sc) -- (a2);
     \draw[ln] (a1) -- (n1);  \draw[ln] (a2) -- (ac1);
-    \draw[ln] (a1) -- (adm); \draw[ln] (a1) -- (prn); \draw[ln] (a1) -- (lap);
+    \draw[ln] (a1) -- (adm); \draw[ln] (a1) -- (prn); \draw[ln] (a1) -- (ph2);
     \draw[ln] (a2) -- (ph);
     \draw[rd] (rc) -- node[lbl,above] {11 GHz} (rb);
     \draw[ln] (rb) -- (sb); \draw[ln] (sb) -- (b1);
@@ -328,7 +331,7 @@
     \column{0.48\textwidth}
       \begin{block}{Clientes}
         \begin{itemize}
-          \item \texttt{LAP-01}: portátil con tarjeta \texttt{WPC300N} (2.4 GHz)
+          \item \texttt{PHONE-02}: smartphone corporativo (2.4 GHz)
           \item \texttt{PHONE-01}: smartphone de invitado (5 GHz)
           \item DHCP entrega 10.10.20.x y 10.10.30.x
         \end{itemize}
@@ -568,7 +571,7 @@
     Routers 2911 (3)            & 750.00  & Central, sucursal y remoto \\
     Switches (3560 + 4$\times$2960) & 500.00 & Incluye \texttt{SAT-GEO} \\
     Access points (2)           & 300.00  & WiFi 4 y WiFi 5 \\
-    Servidor y equipos de usuario & 4\,750.00 & Servidor, PCs, laptops, impresora \\
+    Servidor y equipos de usuario & 4\,750.00 & Servidor, PCs, móviles, impresora \\
     Radio 11 GHz + antenas      & 4\,000.00 & IDU, parabólicas e instalación \\
     Terminal VSAT + torre       & 5\,000.00 & Enlace satelital y alineación \\
     Cableado, rack y UPS        & 2\,380.00 & Cat 6, fibra, canaleta, respaldo \\
