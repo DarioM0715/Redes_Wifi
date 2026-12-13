@@ -177,11 +177,13 @@ bandas y antenas, radioenlaces de microondas y satelites GEO/LEO}
 
 \begin{tabular}{rl}
 \textbf{Asignatura:} & Redes de Computadoras \\[3pt]
+\textbf{Tema:} & Tema 4 \\[3pt]
 \textbf{Docente:} & \rule{6cm}{0.3pt} \\[3pt]
-\textbf{Equipo:} & \rule{6cm}{0.3pt} \\[3pt]
-\textbf{Integrantes:} & \rule{6cm}{0.3pt} \\[3pt]
- & \rule{6cm}{0.3pt} \\[3pt]
- & \rule{6cm}{0.3pt} \\[3pt]
+\textbf{Integrantes:} & Alain Torres Rodr\'iguez \\[3pt]
+ & Dar\'io Mart\'inez Ota\~no \\[3pt]
+ & Diago Rodr\'iguez Acosta \\[3pt]
+ & Henry Delgado Villegas \\[3pt]
+ & Ronaldo Mario Garc\'ia Ares \\[3pt]
 \textbf{Periodo:} & 2026 \\[3pt]
 \end{tabular}
 
@@ -403,7 +405,7 @@ para el sitio remoto.
 \node[ap] (apac1) at (6.5,3.3) {AP-AC1};
 \node[pc] (pcadm) at (-0.5,2.2) {PC-ADM};
 \node[pc] (prn) at (-0.5,1.0) {PRN-01};
-\node[pc] (lap1) at (2.6,1.7) {LAP-01};
+\node[pc] (ph2) at (2.6,1.7) {PHONE-02};
 \node[pc] (phone) at (7.9,1.7) {PHONE-01};
 \node[router] (rb) at (8.6,8.4) {R-B};
 \node[switch] (swb) at (8.6,6.5) {SW-B};
@@ -430,7 +432,7 @@ para el sitio remoto.
 \draw[enlace] (rrem) -- node[etq,right] {LAN} (laprem);
 
 % enlaces inalambricos
-\draw[wl] (apn1) -- node[etq,right] {ANDES-CORP} (lap1);
+\draw[wl] (apn1) -- node[etq,right] {ANDES-CORP} (ph2);
 \draw[wl] (apac1) -- node[etq,left] {ANDES-GUEST} (phone);
 
 % leyenda
@@ -539,7 +541,7 @@ clientes por AP y menor latencia, no solo en mayor velocidad de pico.
 \toprule
 \textbf{AP} & \textbf{SSID} & \textbf{Norma} & \textbf{Banda} & \textbf{Canal} & \textbf{Seguridad} & \textbf{Usuarios previstos} \\
 \midrule
-AP-N1 & ANDES-CORP & 802.11n & 2.4 GHz & 6 & WPA2-PSK/AES & Personal, laptops, impresora WiFi \\
+AP-N1 & ANDES-CORP & 802.11n & 2.4 GHz & 6 & WPA2-PSK/AES & Personal, moviles, impresora WiFi \\
 AP-AC1 & ANDES-GUEST & 802.11ac & 5 GHz & 36 & WPA2-PSK/AES & Visitantes, smartphones \\
 \bottomrule
 \end{tabularx}
@@ -737,7 +739,7 @@ contingencia del 5\,\%.
 5 & 1 & Access Point 802.11ac (Aironet 2700) & 210.00 & 210.00 & \\
 6 & 1 & Servidor 1U (Xeon, 32 GB, 2$\times$SSD) & 1450.00 & 1450.00 & \\
 7 & 2 & Computador de escritorio & 550.00 & 1100.00 & \\
-8 & 2 & Laptop corporativa & 800.00 & 1600.00 & \\
+8 & 2 & Equipo de usuario corporativo & 800.00 & 1600.00 & \\
 9 & 1 & Impresora laser de red & 280.00 & 280.00 & \\
 10 & 1 & Smartphone de pruebas & 320.00 & 320.00 & \\
 11 & 2 & Radio IDU 11 GHz & 1200.00 & 2400.00 & \\
@@ -1742,7 +1744,7 @@ T10 & LAP-REM & Internet & \texttt{ping 8.8.8.8} & 4/4 & NAT desde remoto \\
 \textbf{ID} & \textbf{Cliente} & \textbf{Accion} & \textbf{Esperado} & \textbf{Criterio} \\
 \midrule
 S01 & PC-B1 & \texttt{ipconfig /release} y \texttt{/renew} & IP 10.20.50.100 & Gateway y DNS correctos \\
-S02 & LAP-01 & \texttt{ipconfig} tras conectar al WiFi & IP 10.10.20.x & Pertenece a VLAN 20 \\
+S02 & PHONE-02 & \texttt{ipconfig} tras conectar al WiFi & IP 10.10.20.x & Pertenece a VLAN 20 \\
 S03 & PHONE-01 & \texttt{ipconfig} tras conectar al WiFi & IP 10.10.30.x & Pertenece a VLAN 30 \\
 S04 & LAP-REM & DHCP en la interfaz & IP 10.30.60.x & Relay del remoto \\
 S05 & PC-ADM & \texttt{nslookup www.andesnet.local} & 10.10.40.10 & Respuesta autoritativa \\
@@ -1948,7 +1950,7 @@ PC-ADM & Fa0 & 10.10.10.10 & 255.255.255.0 & Administracion \\
 PRN-01 & Fa0 & 10.10.20.50 & 255.255.255.0 & Impresora \\
 AP-N1 & Eth0 & DHCP & 255.255.255.0 & WiFi 4 \\
 AP-AC1 & Eth0 & DHCP & 255.255.255.0 & WiFi 5 \\
-LAP-01 & WLAN & DHCP & 255.255.255.0 & WiFi 4 \\
+PHONE-02 & WLAN & DHCP & 255.255.255.0 & WiFi 4 \\
 PHONE-01 & WLAN & DHCP & 255.255.255.0 & WiFi 5 \\
 PC-B1 & Fa0 & DHCP & 255.255.255.0 & Sucursal \\
 LAP-REM & Fa0 & DHCP & 255.255.255.0 & Remoto \\
